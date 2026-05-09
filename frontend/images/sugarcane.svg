@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a2a0a"/><stop offset="100%" stop-color="#1a4a1a"/></linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2d5a1a" stop-opacity="0.8"/><stop offset="100%" stop-color="#1a3a0a" stop-opacity="1"/></linearGradient>
+    <linearGradient id="body_g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e7d32" stop-opacity="1"/><stop offset="100%" stop-color="#0a2a0a" stop-opacity="1"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="rgba(0,0,0,0.5)"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <radialGradient id="spotlight" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="rgba(255,255,255,0.08)"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></radialGradient>
+  </defs>
+
+  <!-- SKY -->
+  <rect width="600" height="380" fill="url(#sky)"/>
+  <rect width="600" height="380" fill="url(#spotlight)"/>
+  
+  <!-- ATMOSPHERE LINES -->
+  <line x1="0" y1="80" x2="600" y2="80" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+  <line x1="0" y1="140" x2="600" y2="140" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+  <line x1="0" y1="200" x2="600" y2="200" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+
+  <!-- GROUND -->
+  <ellipse cx="300" cy="340" rx="320" ry="60" fill="#1a3a0a" opacity="0.7"/>
+  <rect x="0" y="300" width="600" height="80" fill="url(#ground)"/>
+  
+  <!-- FIELD ROWS -->
+  <line x1="0" y1="318" x2="600" y2="318" stroke="#ff9800" stroke-width="1.5" opacity="0.2"/>
+  <line x1="0" y1="334" x2="600" y2="334" stroke="#ff9800" stroke-width="1" opacity="0.15"/>
+  <line x1="0" y1="348" x2="600" y2="348" stroke="#ff9800" stroke-width="1" opacity="0.1"/>
+
+  <!-- EQUIPMENT SHADOW -->
+  <ellipse cx="300" cy="305" rx="200" ry="20" fill="rgba(0,0,0,0.4)"/>
+
+  <!-- MAIN EQUIPMENT BODY (stylized) -->
+  <g filter="url(#shadow)">
+    <!-- Rear large wheel -->
+    <circle cx="195" cy="272" r="68" fill="#111"/>
+    <circle cx="195" cy="272" r="60" fill="none" stroke="#ff9800" stroke-width="4" opacity="0.6"/>
+    <circle cx="195" cy="272" r="48" fill="rgba(255,255,255,0.05)"/>
+    <circle cx="195" cy="272" r="20" fill="#ff9800" opacity="0.5"/>
+    <line x1="195" y1="212" x2="195" y2="332" stroke="#ff9800" stroke-width="3" opacity="0.4"/>
+    <line x1="135" y1="272" x2="255" y2="272" stroke="#ff9800" stroke-width="3" opacity="0.4"/>
+    <line x1="152" y1="229" x2="238" y2="315" stroke="#ff9800" stroke-width="2" opacity="0.3"/>
+    <line x1="238" y1="229" x2="152" y2="315" stroke="#ff9800" stroke-width="2" opacity="0.3"/>
+    
+    <!-- Small front wheel -->
+    <circle cx="420" cy="288" r="42" fill="#111"/>
+    <circle cx="420" cy="288" r="36" fill="none" stroke="#ff9800" stroke-width="3" opacity="0.5"/>
+    <circle cx="420" cy="288" r="16" fill="#ff9800" opacity="0.5"/>
+    <line x1="420" y1="252" x2="420" y2="324" stroke="#ff9800" stroke-width="2" opacity="0.3"/>
+    <line x1="384" y1="288" x2="456" y2="288" stroke="#ff9800" stroke-width="2" opacity="0.3"/>
+
+    <!-- Main body -->
+    <rect x="210" y="195" width="230" height="90" rx="10" fill="url(#body_g)"/>
+    <rect x="220" y="205" width="210" height="70" rx="8" fill="rgba(255,255,255,0.07)"/>
+    
+    <!-- Bonnet/hood -->
+    <path d="M240 195 L420 195 L430 220 L240 220 Z" fill="#ff9800" opacity="0.6"/>
+    <rect x="250" y="198" width="160" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
+    
+    <!-- Cabin -->
+    <rect x="255" y="150" width="130" height="80" rx="12" fill="#2e7d32" opacity="0.9"/>
+    <rect x="263" y="158" width="50" height="40" rx="6" fill="#ff9800" opacity="0.25"/>
+    <rect x="323" y="158" width="50" height="40" rx="6" fill="#ff9800" opacity="0.2"/>
+    <rect x="257" y="152" width="126" height="12" rx="6" fill="#ff9800" opacity="0.5"/>
+    
+    <!-- Exhaust pipe -->
+    <rect x="348" y="128" width="12" height="40" rx="6" fill="#111"/>
+    <circle cx="354" cy="126" r="8" fill="rgba(100,100,100,0.5)"/>
+    
+    <!-- Front grille details -->
+    <rect x="415" y="235" width="30" height="40" rx="5" fill="#111" opacity="0.8"/>
+    <line x1="420" y1="240" x2="440" y2="240" stroke="#ff9800" stroke-width="1.5" opacity="0.5"/>
+    <line x1="420" y1="248" x2="440" y2="248" stroke="#ff9800" stroke-width="1.5" opacity="0.5"/>
+    <line x1="420" y1="256" x2="440" y2="256" stroke="#ff9800" stroke-width="1.5" opacity="0.5"/>
+    <line x1="420" y1="264" x2="440" y2="264" stroke="#ff9800" stroke-width="1.5" opacity="0.5"/>
+    
+    <!-- Headlight -->
+    <circle cx="448" cy="250" r="10" fill="#ff9800" opacity="0.7" filter="url(#glow)"/>
+    <circle cx="448" cy="250" r="6" fill="rgba(255,255,255,0.8)"/>
+  </g>
+
+  <!-- ACCENT GLOW BEHIND EQUIPMENT -->
+  <ellipse cx="300" cy="220" rx="220" ry="120" fill="#ff9800" opacity="0.04"/>
+
+  <!-- EQUIPMENT ICON (large, centered above) -->
+  <text x="90" y="200" font-size="72" text-anchor="middle" opacity="0.18">🌱</text>
+
+  <!-- BOTTOM INFO BAR -->
+  <rect x="0" y="306" width="600" height="74" fill="rgba(0,0,0,0.72)"/>
+  <rect x="0" y="306" width="4" height="74" fill="#ff9800"/>
+  
+  <!-- NAME -->
+  <text x="22" y="334" font-family="'Arial Black', Arial, sans-serif" font-size="21" font-weight="900" fill="white" letter-spacing="-0.5">Sugarcane Planter</text>
+  
+  <!-- SPEC -->
+  <text x="22" y="357" font-family="Arial, sans-serif" font-size="14" fill="rgba(255,255,255,0.6)" letter-spacing="0.3">Single Row · PTO</text>
+  
+  <!-- KISANYANTRA BADGE -->
+  <rect x="500" y="314" width="90" height="26" rx="13" fill="#ff9800" opacity="0.85"/>
+  <text x="545" y="332" font-family="Arial, sans-serif" font-size="11" font-weight="800" fill="white" text-anchor="middle" letter-spacing="0.5">KisanYantra</text>
+  
+  <!-- LIVE DOT -->
+  <circle cx="484" cy="327" r="5" fill="#22c55e"/>
+  <circle cx="484" cy="327" r="5" fill="#22c55e" opacity="0.4"><animate attributeName="r" values="5;9;5" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.4;0;0.4" dur="2s" repeatCount="indefinite"/></circle>
+</svg>

@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>KisanYantra — Farm Equipment Rental Karnataka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+:root{
+  --forest:#0d3320;--leaf:#16a34a;--lime:#4ade80;--sage:#86efac;
+  --cream:#f7f5f0;--clay:#e8e0d0;--earth:#7c6a52;--bark:#3d2b1f;
+  --rust:#c2440e;--amber:#d97706;--sky:#0ea5e9;--night:#0a0f0d;
+  --ink:#1a1f1c;--ink2:#2d3530;--ink3:#4a5550;
+  --mist:#8a9590;--fog:#b8c0bc;--smoke:#d4dbd7;--ghost:#eef2f0;--white:#ffffff;
+  --sh1:0 1px 3px rgba(0,0,0,.08);--sh2:0 4px 12px rgba(0,0,0,.1);
+  --sh3:0 8px 24px rgba(0,0,0,.12);--sh4:0 20px 48px rgba(0,0,0,.15);
+  --sh5:0 32px 80px rgba(0,0,0,.2);
+  --fh:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+  --r8:8px;--r12:12px;--r16:16px;--r24:24px;--r32:32px;--r99:99px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--cream);color:var(--ink);overflow-x:hidden}
+::selection{background:var(--sage);color:var(--forest)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--smoke);border-radius:99px}
+a,button{cursor:pointer;border:none;outline:none;font-family:inherit}
+img{display:block}
+
+/* NAVBAR */
+.nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(247,245,240,.94);backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid rgba(0,0,0,.06);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:var(--sh2)}
+.nav-wrap{max-width:1320px;margin:0 auto;padding:0 28px;height:66px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;flex-shrink:0}
+.brand-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--forest),var(--leaf));display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 16px rgba(22,163,74,.3);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.1)}
+.brand-name{font-family:var(--fh);font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,var(--forest) 30%,var(--leaf));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.5px}
+.brand-sub{font-size:.58rem;color:var(--mist);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.nav-search{flex:1;max-width:360px;position:relative}
+.nav-search input{width:100%;height:38px;padding:0 14px 0 40px;border:1.5px solid var(--smoke);border-radius:var(--r99);font-size:.85rem;background:var(--ghost);color:var(--ink);font-family:var(--fb);transition:all .2s}
+.nav-search input:focus{border-color:var(--leaf);background:var(--white);box-shadow:0 0 0 3px rgba(22,163,74,.1)}
+.nav-search input::placeholder{color:var(--fog)}
+.nsico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--fog);font-size:.8rem}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nlink{padding:7px 13px;border-radius:var(--r8);font-size:.83rem;font-weight:500;color:var(--ink3);transition:all .15s;background:none;white-space:nowrap}
+.nlink:hover{color:var(--leaf);background:rgba(22,163,74,.08)}
+.nlink.active{color:var(--forest);background:rgba(22,163,74,.12);font-weight:700}
+.nav-pill{padding:9px 18px;border-radius:var(--r99);font-size:.83rem;font-weight:700;transition:all .2s}
+.np-ghost{border:1.5px solid var(--leaf);color:var(--leaf);background:transparent}
+.np-ghost:hover{background:rgba(22,163,74,.08)}
+.np-solid{background:linear-gradient(135deg,var(--leaf),var(--forest));color:var(--white);box-shadow:0 3px 12px rgba(22,163,74,.3)}
+.np-solid:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(22,163,74,.38)}
+.nav-user{display:none;align-items:center;gap:10px;flex-shrink:0}
+.nav-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--leaf),var(--forest));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:800;font-size:.9rem;cursor:pointer;border:2px solid var(--white);box-shadow:0 2px 10px rgba(22,163,74,.25);transition:transform .2s}
+.nav-avatar:hover{transform:scale(1.08)}
+.nav-uname{font-size:.82rem;font-weight:600;color:var(--ink2);max-width:90px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.nav-logout{padding:7px 13px;border-radius:var(--r99);font-size:.78rem;font-weight:700;border:1.5px solid var(--smoke);color:var(--ink3);background:transparent;transition:all .2s}
+.nav-logout:hover{background:var(--ghost)}
+
+/* HERO */
+.hero{margin-top:66px;min-height:calc(100vh - 66px);background:linear-gradient(160deg,var(--forest) 0%,#0a2a15 35%,#071e10 65%,#040f08 100%);position:relative;overflow:hidden;display:flex;align-items:center}
+.hero::before{content:'';position:absolute;inset:-50%;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E");animation:grain 8s steps(2) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-2%,-3%)}20%{transform:translate(3%,2%)}30%{transform:translate(-1%,4%)}40%{transform:translate(4%,-1%)}50%{transform:translate(-3%,3%)}60%{transform:translate(1%,-4%)}70%{transform:translate(-4%,1%)}80%{transform:translate(2%,-2%)}90%{transform:translate(-2%,4%)}}
+.hero::after{content:'';position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(22,163,74,.12) 0%,transparent 70%);top:-200px;right:-100px;pointer-events:none}
+.hero-in{max-width:1320px;margin:0 auto;padding:80px 28px;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.25);border-radius:var(--r99);padding:6px 16px;margin-bottom:22px;font-size:.72rem;font-weight:700;letter-spacing:1.2px;color:var(--sage);text-transform:uppercase}
+.hero-eyebrow span{width:6px;height:6px;border-radius:50%;background:var(--lime);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+.hero h1{font-family:var(--fh);font-size:clamp(2.4rem,5vw,4rem);font-weight:800;color:var(--white);line-height:1.1;letter-spacing:-1.5px;margin-bottom:18px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--lime),#86efac,var(--lime));background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimtx 3s linear infinite}
+@keyframes shimtx{0%{background-position:0%}100%{background-position:200%}}
+.hero-p{font-size:1rem;color:rgba(255,255,255,.6);line-height:1.8;max-width:480px;margin-bottom:36px;font-weight:300}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.hcta-p{padding:14px 28px;border-radius:var(--r12);font-size:.95rem;font-weight:700;background:linear-gradient(135deg,var(--lime),var(--leaf));color:var(--forest);box-shadow:0 8px 24px rgba(74,222,128,.3);transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.hcta-p:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(74,222,128,.4)}
+.hcta-s{padding:14px 28px;border-radius:var(--r12);font-size:.95rem;font-weight:600;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.9);transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.hcta-s:hover{background:rgba(255,255,255,.14)}
+.hero-stats{display:flex;gap:0;border-top:1px solid rgba(255,255,255,.08);padding-top:28px}
+.hstat{flex:1;padding:0 24px 0 0;border-right:1px solid rgba(255,255,255,.08)}
+.hstat:last-child{border-right:none}
+.hstat-n{font-family:var(--fh);font-size:1.9rem;font-weight:800;color:var(--white)}
+.hstat-l{font-size:.68rem;color:rgba(255,255,255,.4);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-top:2px}
+.hero-right{position:relative}
+.hero-cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;transform:perspective(1000px) rotateY(-8deg) rotateX(4deg);transition:transform .4s}
+.hero-right:hover .hero-cards-grid{transform:perspective(1000px) rotateY(-3deg) rotateX(1deg)}
+.hcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--r16);padding:14px;backdrop-filter:blur(12px);transition:all .3s;animation:fadeUp .6s ease backwards}
+.hcard:hover{background:rgba(255,255,255,.11);transform:translateY(-4px)}
+.hcard:nth-child(1){animation-delay:.1s}.hcard:nth-child(2){animation-delay:.2s}.hcard:nth-child(3){animation-delay:.3s}.hcard:nth-child(4){animation-delay:.4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hcard-img{height:76px;border-radius:var(--r8);overflow:hidden;margin-bottom:9px;background:rgba(0,0,0,.3)}
+.hcard-img img{width:100%;height:100%;object-fit:cover}
+.hcard-cat{font-size:.62rem;font-weight:700;color:var(--sage);text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px}
+.hcard-name{font-size:.8rem;font-weight:700;color:var(--white);line-height:1.3;margin-bottom:4px}
+.hcard-price{font-size:.76rem;color:var(--lime);font-weight:700}
+
+/* SLOGAN TICKER */
+.slogan-box{margin-bottom:34px;position:relative}
+.slogan-track{overflow:hidden;height:64px;position:relative}
+.slogan-slide{position:absolute;inset:0;display:flex;flex-direction:column;gap:4px;opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+.slogan-slide.active{opacity:1;transform:translateY(0);pointer-events:auto}
+.slogan-slide.exit{opacity:0;transform:translateY(-12px)}
+.slogan-kn{font-family:var(--fh);font-size:1.02rem;font-weight:700;color:var(--lime);letter-spacing:.3px;text-shadow:0 0 24px rgba(74,222,128,.4)}
+.slogan-en{font-size:.83rem;color:rgba(255,255,255,.55);font-weight:400;letter-spacing:.6px}
+.slogan-dots{display:flex;gap:6px;margin-top:10px}
+.sdot{width:20px;height:3px;border-radius:99px;background:rgba(255,255,255,.18);transition:all .4s;cursor:pointer}
+.sdot.on{background:var(--lime);width:32px}
+
+/* CAT STRIP */
+.cat-strip{background:var(--white);border-bottom:1px solid var(--smoke);position:sticky;top:66px;z-index:100;box-shadow:var(--sh1)}
+.cat-strip-in{max-width:1320px;margin:0 auto;padding:10px 28px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.cat-strip-in::-webkit-scrollbar{display:none}
+.cpill{flex-shrink:0;padding:7px 16px;border-radius:var(--r99);border:1.5px solid var(--smoke);background:var(--white);font-size:.8rem;font-weight:600;color:var(--ink3);transition:all .18s;cursor:pointer;white-space:nowrap}
+.cpill:hover{border-color:var(--leaf);color:var(--leaf)}
+.cpill.on{border-color:var(--leaf);background:var(--leaf);color:var(--white)}
+
+/* LAYOUT */
+.main-wrap{max-width:1320px;margin:0 auto;padding:28px;display:flex;gap:26px}
+.sidebar{width:252px;flex-shrink:0;position:sticky;top:130px;align-self:start}
+.main-col{flex:1;min-width:0}
+.page-full{max-width:1320px;margin:0 auto;padding:28px}
+
+/* FILTER */
+.fpanel{background:var(--white);border-radius:var(--r16);border:1px solid var(--smoke);padding:20px;margin-bottom:16px;box-shadow:var(--sh1)}
+.fpanel-title{font-family:var(--fh);font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:7px}
+.fpanel-title .ico{width:26px;height:26px;border-radius:8px;background:rgba(22,163,74,.1);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--leaf)}
+.fg{margin-bottom:14px}
+.fg label{font-size:.7rem;font-weight:700;color:var(--mist);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.6px}
+.fg select,.fg input[type="number"]{width:100%;padding:9px 12px;border:1.5px solid var(--smoke);border-radius:var(--r8);font-size:.84rem;color:var(--ink);background:var(--white);font-family:var(--fb);transition:border-color .2s}
+.fg select:focus,.fg input:focus{border-color:var(--leaf)}
+.fbtn{width:100%;padding:10px;border-radius:var(--r8);font-weight:700;font-size:.84rem;transition:all .2s;font-family:var(--fb)}
+.fa-btn{background:var(--leaf);color:var(--white)}
+.fa-btn:hover{background:var(--forest)}
+.fc-btn{background:var(--ghost);color:var(--ink3);border:1px solid var(--smoke);margin-top:7px}
+.fc-btn:hover{background:var(--smoke)}
+.promo-panel{background:linear-gradient(135deg,var(--forest),#0f4d28);border-radius:var(--r16);padding:20px;color:var(--white);position:relative;overflow:hidden}
+.promo-panel::after{content:'🌾';position:absolute;right:-10px;bottom:-10px;font-size:5rem;opacity:.1}
+.promo-panel h3{font-family:var(--fh);font-size:.95rem;font-weight:800;margin-bottom:7px}
+.promo-panel p{font-size:.78rem;color:rgba(255,255,255,.6);line-height:1.6;margin-bottom:14px}
+
+/* GRID BAR */
+.grid-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.grid-title{font-family:var(--fh);font-size:1.2rem;font-weight:800;color:var(--ink)}
+.grid-meta{font-size:.78rem;color:var(--mist);margin-top:2px}
+.sort-dd{padding:8px 12px;border:1.5px solid var(--smoke);border-radius:var(--r8);font-size:.82rem;color:var(--ink2);background:var(--white);font-family:var(--fb);cursor:pointer}
+.sort-dd:focus{border-color:var(--leaf)}
+.eq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:18px}
+
+/* EQ CARD */
+.ecard{background:var(--white);border-radius:var(--r16);border:1px solid var(--smoke);overflow:hidden;transition:all .28s cubic-bezier(.4,0,.2,1);cursor:pointer;position:relative;box-shadow:var(--sh1)}
+.ecard:hover{transform:translateY(-6px);box-shadow:var(--sh4);border-color:var(--clay)}
+.ecard-img{height:192px;overflow:hidden;background:var(--ghost);position:relative}
+.ecard-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.ecard:hover .ecard-img img{transform:scale(1.08)}
+.ecard-img-ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.35) 100%);pointer-events:none}
+.ebadges{position:absolute;top:10px;left:10px;display:flex;gap:5px;flex-wrap:wrap}
+.ebadge{padding:3px 10px;border-radius:var(--r99);font-size:.65rem;font-weight:800;letter-spacing:.4px;backdrop-filter:blur(10px)}
+.eb-av{background:rgba(22,163,74,.9);color:var(--white)}
+.eb-rn{background:rgba(194,68,14,.92);color:var(--white)}
+.eb-ct{background:rgba(0,0,0,.55);color:var(--white)}
+.ecard-mine{position:absolute;top:10px;right:10px;background:rgba(37,99,235,.9);color:var(--white);font-size:.62rem;font-weight:800;padding:3px 9px;border-radius:var(--r99)}
+.ecard-body{padding:15px}
+.ecard-name{font-family:var(--fh);font-weight:700;font-size:.93rem;color:var(--ink);margin-bottom:5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ecard-loc{font-size:.73rem;color:var(--mist);display:flex;align-items:center;gap:3px;margin-bottom:7px}
+.ecard-stars{display:flex;align-items:center;gap:4px;margin-bottom:9px}
+.stars{color:var(--amber);font-size:.72rem}
+.rcount{font-size:.7rem;color:var(--fog)}
+.ecard-price{display:flex;align-items:baseline;gap:4px;margin-bottom:4px}
+.price-n{font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--forest)}
+.price-u{font-size:.72rem;color:var(--fog)}
+.rented-pill{font-size:.68rem;color:var(--rust);font-weight:700;display:inline-flex;align-items:center;gap:3px;padding:3px 8px;background:rgba(194,68,14,.09);border-radius:var(--r8);margin-bottom:9px}
+.ecard-acts{display:flex;gap:7px;margin-top:10px}
+.ea{flex:1;padding:9px 0;border-radius:var(--r8);font-size:.78rem;font-weight:700;transition:all .18s;text-align:center;font-family:var(--fb)}
+.ea-p{background:var(--leaf);color:var(--white);box-shadow:0 2px 8px rgba(22,163,74,.22)}
+.ea-p:hover{background:var(--forest);transform:translateY(-1px)}
+.ea-g{background:var(--ghost);color:var(--fog)}
+.ea-g:hover{background:var(--smoke)}
+.ea-o{background:transparent;border:1.5px solid var(--smoke);color:var(--ink3)}
+.ea-o:hover{background:var(--ghost)}
+.pgn{display:flex;justify-content:center;gap:6px;margin-top:28px}
+.pbn{padding:8px 14px;border-radius:var(--r8);font-size:.82rem;font-weight:700;background:var(--white);border:1.5px solid var(--smoke);color:var(--ink3);transition:all .18s;font-family:var(--fb)}
+.pbn:hover{background:var(--ghost)}
+.pbn.on{background:var(--leaf);color:var(--white);border-color:var(--leaf)}
+
+/* MODALS */
+.mo{position:fixed;inset:0;z-index:1000;background:rgba(10,15,13,.62);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:all .22s}
+.mo.on{opacity:1;visibility:visible}
+.md{background:var(--white);border-radius:var(--r24);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;box-shadow:var(--sh5);transform:scale(.95) translateY(12px);transition:transform .25s cubic-bezier(.34,1.2,.64,1);scrollbar-width:thin;scrollbar-color:var(--smoke) transparent}
+.mo.on .md{transform:scale(1) translateY(0)}
+.md-lg{max-width:840px}.md-xl{max-width:700px}.md-sm{max-width:460px}
+.mhd{padding:22px 26px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ghost);position:sticky;top:0;background:var(--white);z-index:1;border-radius:var(--r24) var(--r24) 0 0}
+.mttl{font-family:var(--fh);font-size:1.12rem;font-weight:800;color:var(--ink);line-height:1.3}
+.msub{font-size:.74rem;color:var(--mist);margin-top:2px}
+.mxbtn{width:32px;height:32px;border-radius:var(--r8);background:var(--ghost);color:var(--mist);font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .18s;flex-shrink:0}
+.mxbtn:hover{background:var(--smoke);color:var(--ink)}
+.mbody{padding:22px 26px}
+.mft{padding:14px 26px 22px;border-top:1px solid var(--ghost);display:flex;gap:10px;justify-content:flex-end}
+
+/* RENTED POPUP */
+.rp-popup{background:var(--white);border-radius:var(--r24);width:100%;max-width:420px;box-shadow:var(--sh5);overflow:hidden;transform:scale(.88) translateY(28px);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.mo.on .rp-popup{transform:scale(1) translateY(0)}
+.rp-hero{background:linear-gradient(135deg,#1a0500,#4a0f00);padding:30px 24px 24px;text-align:center;position:relative;overflow:hidden}
+.rp-lock{width:64px;height:64px;border-radius:50%;background:rgba(194,68,14,.2);border:2px solid rgba(194,68,14,.4);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:1.7rem;animation:shake .5s ease .3s}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}}
+.rp-ttl{font-family:var(--fh);font-size:1.25rem;font-weight:800;color:var(--white);margin-bottom:5px}
+.rp-stl{font-size:.82rem;color:rgba(255,255,255,.5)}
+.rp-body{padding:22px 24px 26px;text-align:center}
+.rp-eq{font-weight:700;font-size:.95rem;color:var(--ink);margin-bottom:12px}
+.rp-datebox{background:rgba(22,163,74,.07);border:1.5px solid rgba(22,163,74,.18);border-radius:var(--r12);padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;gap:12px;text-align:left}
+.rp-datelbl{font-size:.68rem;color:var(--mist);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.rp-dateval{font-family:var(--fh);font-size:1.05rem;font-weight:800;color:var(--forest)}
+.rp-msg{font-size:.83rem;color:var(--mist);line-height:1.65;margin-bottom:18px}
+.rp-btns{display:flex;gap:9px}
+.rp-browse{flex:1;padding:11px;border-radius:var(--r12);font-weight:700;font-size:.85rem;background:var(--leaf);color:var(--white);transition:all .2s;font-family:var(--fb)}
+.rp-browse:hover{background:var(--forest)}
+.rp-close{flex:1;padding:11px;border-radius:var(--r12);font-weight:600;font-size:.85rem;background:var(--ghost);color:var(--ink3);border:1px solid var(--smoke);font-family:var(--fb)}
+.rp-close:hover{background:var(--smoke)}
+
+/* FORMS */
+.fg2{margin-bottom:16px}
+.fg2 label{display:block;font-size:.7rem;font-weight:700;color:var(--mist);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.fg2 input,.fg2 select,.fg2 textarea{width:100%;padding:10px 13px;border:1.5px solid var(--smoke);border-radius:var(--r8);font-size:.875rem;color:var(--ink);background:var(--white);font-family:var(--fb);transition:all .18s}
+.fg2 input:focus,.fg2 select:focus,.fg2 textarea:focus{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(22,163,74,.08)}
+.fg2 textarea{min-height:80px;resize:vertical}
+.fg2 input::placeholder,.fg2 textarea::placeholder{color:var(--fog)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.req{color:var(--rust)}
+.fdiv{text-align:center;position:relative;margin:16px 0;color:var(--fog);font-size:.76rem}
+.fdiv::before,.fdiv::after{content:'';position:absolute;top:50%;width:calc(50% - 24px);height:1px;background:var(--smoke)}
+.fdiv::before{left:0}.fdiv::after{right:0}
+
+/* BUTTONS */
+.btn{padding:10px 20px;border-radius:var(--r8);font-weight:700;font-size:.85rem;transition:all .18s;display:inline-flex;align-items:center;gap:6px;font-family:var(--fb);cursor:pointer;border:none}
+.btn-primary{background:var(--leaf);color:var(--white);box-shadow:0 3px 10px rgba(22,163,74,.22)}
+.btn-primary:hover{background:var(--forest);transform:translateY(-1px)}
+.btn-danger{background:var(--rust);color:var(--white)}
+.btn-danger:hover{background:#9c3409;transform:translateY(-1px)}
+.btn-ghost{background:var(--ghost);border:1.5px solid var(--smoke);color:var(--ink3)}
+.btn-ghost:hover{background:var(--smoke)}
+.btn-outline{background:transparent;border:1.5px solid var(--smoke);color:var(--ink3)}
+.btn-outline:hover{background:var(--ghost)}
+.btn-amber{background:var(--amber);color:var(--white)}
+.btn-amber:hover{background:#b45309}
+.btn-sm{padding:7px 13px;font-size:.76rem;border-radius:var(--r8)}
+.btn-full{width:100%;justify-content:center}
+
+/* DETAIL */
+.det-img{width:100%;height:260px;object-fit:cover;border-radius:var(--r12);margin-bottom:18px}
+.det-cat-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:var(--r99);background:rgba(22,163,74,.1);color:var(--forest);font-size:.72rem;font-weight:800;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.det-name{font-family:var(--fh);font-size:1.35rem;font-weight:800;color:var(--ink);margin-bottom:6px}
+.det-loc{font-size:.82rem;color:var(--mist);display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.det-pricebox{background:rgba(22,163,74,.07);border:1.5px solid rgba(22,163,74,.16);border-radius:var(--r12);padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.det-price-main{font-family:var(--fh);font-size:1.75rem;font-weight:800;color:var(--forest)}
+.det-avail{display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:var(--r12);margin-bottom:14px}
+.da-yes{background:rgba(22,163,74,.08);border:1.5px solid rgba(22,163,74,.18)}
+.da-no{background:rgba(194,68,14,.08);border:1.5px solid rgba(194,68,14,.18)}
+.specs-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:16px}
+.spec-chip{background:var(--ghost);border:1px solid var(--smoke);border-radius:var(--r8);padding:9px 11px}
+.spec-k{font-size:.65rem;color:var(--fog);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.spec-v{font-size:.82rem;font-weight:800;color:var(--ink2)}
+.det-desc{font-size:.875rem;color:var(--ink3);line-height:1.75;margin-bottom:16px}
+.owner-chip{display:flex;align-items:center;gap:11px;background:var(--ghost);border:1px solid var(--smoke);border-radius:var(--r12);padding:12px 15px;margin-bottom:16px}
+.ow-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--leaf),var(--forest));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:800;flex-shrink:0}
+
+/* RENTAL SUMMARY */
+.rsumm{background:var(--ghost);border:1px solid var(--smoke);border-radius:var(--r12);padding:14px 16px;margin-bottom:16px}
+.rsrow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--smoke);font-size:.84rem}
+.rsrow:last-child{border-bottom:none}
+.rsrow .k{color:var(--mist)}.rsrow .v{font-weight:700;color:var(--ink2)}
+.rsrow.tot .v{color:var(--forest);font-size:1.02rem}
+
+/* PAYMENT */
+.pay-hero{background:linear-gradient(135deg,var(--night),var(--forest));border-radius:var(--r16);padding:22px;text-align:center;margin-bottom:18px}
+.pay-lbl{font-size:.68rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.pay-amt{font-family:var(--fh);font-size:2.2rem;font-weight:800;color:var(--lime)}
+.pay-sub{font-size:.72rem;color:rgba(255,255,255,.4);margin-top:4px}
+.rzp-btn{width:100%;padding:14px;border-radius:var(--r12);font-size:.95rem;font-weight:800;background:linear-gradient(135deg,#4f46e5,#3730a3);color:var(--white);box-shadow:0 4px 18px rgba(79,70,229,.3);display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;font-family:var(--fb)}
+.rzp-btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(79,70,229,.4)}
+
+/* BOOKINGS */
+.sec-title{font-family:var(--fh);font-size:1.5rem;font-weight:800;color:var(--ink);margin-bottom:5px}
+.sec-sub{font-size:.85rem;color:var(--mist);margin-bottom:24px}
+.dtabs{display:flex;border-bottom:2px solid var(--smoke);margin-bottom:22px}
+.dtab{padding:11px 18px;font-size:.84rem;font-weight:600;color:var(--mist);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;display:flex;align-items:center;gap:6px;font-family:var(--fb)}
+.dtab:hover{color:var(--leaf)}
+.dtab.on{color:var(--forest);border-bottom-color:var(--forest)}
+.bcard{background:var(--white);border:1px solid var(--smoke);border-radius:var(--r16);padding:17px;margin-bottom:12px;box-shadow:var(--sh1);transition:all .2s}
+.bcard:hover{box-shadow:var(--sh3)}
+.bcard-top{display:flex;gap:13px;align-items:flex-start;margin-bottom:11px}
+.bcard-img{width:68px;height:68px;border-radius:var(--r8);object-fit:cover;flex-shrink:0;background:var(--ghost)}
+.bcard-name{font-family:var(--fh);font-weight:700;font-size:.93rem;color:var(--ink);margin-bottom:4px}
+.bcard-meta{font-size:.76rem;color:var(--mist);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bst{padding:3px 9px;border-radius:var(--r99);font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+.bst-pending{background:#fef9c3;color:#854d0e}
+.bst-confirmed{background:#eff6ff;color:#1d4ed8}
+.bst-active{background:rgba(22,163,74,.1);color:var(--forest)}
+.bst-completed{background:var(--ghost);color:var(--mist)}
+.bst-cancelled,.bst-rejected{background:rgba(194,68,14,.1);color:var(--rust)}
+.bcard-det{display:flex;gap:14px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--ghost);border-bottom:1px solid var(--ghost);margin-bottom:11px}
+.bd-lbl{font-size:.65rem;color:var(--fog);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.bd-val{font-size:.83rem;font-weight:800;color:var(--ink2)}
+.bcard-acts{display:flex;gap:7px;flex-wrap:wrap}
+.paid-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r99);background:rgba(22,163,74,.1);color:var(--forest);font-size:.65rem;font-weight:800}
+.cancel-note{margin-top:8px;padding:8px 11px;background:rgba(194,68,14,.07);border-radius:var(--r8);font-size:.74rem;color:var(--rust);display:flex;align-items:flex-start;gap:5px}
+
+/* PHOTO UPLOAD */
+.photo-drop{border:2.5px dashed var(--smoke);border-radius:var(--r12);padding:28px 18px;text-align:center;cursor:pointer;transition:all .2s;background:var(--ghost);position:relative}
+.photo-drop:hover,.photo-drop.drag-on{border-color:var(--leaf);background:rgba(22,163,74,.04)}
+.photo-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.photo-ico{font-size:2.4rem;margin-bottom:8px;opacity:.5}
+.photo-txt{font-size:.85rem;font-weight:600;color:var(--ink3);margin-bottom:3px}
+.photo-hint{font-size:.72rem;color:var(--fog)}
+.photo-prev{width:100%;height:190px;object-fit:cover;border-radius:var(--r8);margin-top:12px;display:none;border:1px solid var(--smoke)}
+.photo-fname{font-size:.72rem;color:var(--leaf);margin-top:5px;font-weight:700;display:none}
+.eq-section{background:var(--ghost);border-radius:var(--r12);padding:14px;margin-bottom:14px;border:1px solid var(--smoke)}
+.eq-stitle{font-size:.72rem;font-weight:800;color:var(--mist);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+
+/* MY EQ */
+.myeq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,1fr));gap:16px}
+.mycard{background:var(--white);border:1px solid var(--smoke);border-radius:var(--r16);overflow:hidden;box-shadow:var(--sh1);transition:all .2s}
+.mycard:hover{box-shadow:var(--sh3)}
+.mycard-img{height:155px;overflow:hidden;position:relative;background:var(--ghost)}
+.mycard-img img{width:100%;height:100%;object-fit:cover}
+.mycard-body{padding:13px}
+.mycard-name{font-family:var(--fh);font-weight:700;font-size:.9rem;color:var(--ink);margin-bottom:4px}
+.mycard-price{font-family:var(--fh);font-size:1.1rem;font-weight:800;color:var(--forest)}
+.mycard-acts{display:flex;gap:7px;margin-top:10px}
+
+/* HOME */
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:12px;max-width:1320px;margin:0 auto}
+.cat-tile{background:var(--white);border:1.5px solid var(--smoke);border-radius:var(--r16);padding:18px 14px;text-align:center;cursor:pointer;transition:all .22s}
+.cat-tile:hover{border-color:var(--leaf);transform:translateY(-4px);box-shadow:0 8px 22px rgba(22,163,74,.1)}
+.cat-tile .ico{font-size:2rem;margin-bottom:9px}
+.cat-tile .nm{font-family:var(--fh);font-weight:700;font-size:.82rem;color:var(--ink2)}
+.hw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.hw-card{background:var(--white);border-radius:var(--r16);padding:26px 20px;border:1.5px solid var(--smoke);position:relative;overflow:hidden}
+.hw-card::before{content:attr(data-n);position:absolute;top:-10px;right:10px;font-family:var(--fh);font-size:5rem;font-weight:900;color:var(--leaf);opacity:.06;line-height:1}
+.hw-ico{width:52px;height:52px;border-radius:var(--r12);background:linear-gradient(135deg,var(--leaf),var(--forest));display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:14px;box-shadow:0 6px 14px rgba(22,163,74,.22)}
+.hw-t{font-family:var(--fh);font-size:.98rem;font-weight:800;margin-bottom:7px;color:var(--ink)}
+.hw-p{font-size:.82rem;color:var(--mist);line-height:1.65}
+.db-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--r99);background:rgba(22,163,74,.1);color:var(--forest);font-size:.68rem;font-weight:700;border:1px solid rgba(22,163,74,.2)}
+
+/* TOAST */
+.toast-bag{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--white);border-radius:var(--r12);padding:12px 16px;box-shadow:var(--sh4);border:1px solid var(--smoke);display:flex;align-items:center;gap:10px;min-width:280px;max-width:380px;animation:tslide .28s ease;font-size:.83rem;border-left:3.5px solid var(--leaf)}
+.toast.err{border-left-color:var(--rust)}.toast.warn{border-left-color:var(--amber)}.toast.info{border-left-color:var(--sky)}
+.toast-msg{flex:1;font-weight:500;color:var(--ink3);line-height:1.4}
+.toast-x{color:var(--fog);cursor:pointer;font-size:.8rem}
+@keyframes tslide{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* MISC */
+.spin{width:24px;height:24px;border:2.5px solid var(--smoke);border-top-color:var(--leaf);border-radius:50%;animation:spinning .7s linear infinite}
+@keyframes spinning{to{transform:rotate(360deg)}}
+.ldr{display:flex;justify-content:center;align-items:center;padding:52px;gap:10px;color:var(--mist)}
+.empty-s{text-align:center;padding:52px 22px;background:var(--white);border-radius:var(--r16);border:2px dashed var(--smoke)}
+.empty-s .eico{font-size:3rem;margin-bottom:12px;opacity:.5}
+.empty-s h3{font-family:var(--fh);font-size:1.08rem;font-weight:800;color:var(--ink3);margin-bottom:6px}
+.empty-s p{font-size:.83rem;color:var(--mist);max-width:290px;margin:0 auto 16px;line-height:1.6}
+.psec{display:none}.psec.on{display:block}
+
+/* FOOTER */
+.footer{background:linear-gradient(160deg,var(--night) 0%,var(--forest) 100%);color:rgba(255,255,255,.7);padding:48px 28px 26px;margin-top:60px;position:relative;overflow:hidden}
+.footer::before{content:'🌾';position:absolute;right:-20px;bottom:-30px;font-size:16rem;opacity:.03;line-height:1}
+.footer-in{max-width:1320px;margin:0 auto}
+.footer-grid{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:36px}
+.fbrand{flex:1;min-width:200px}
+.fbrand-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.fbrand-box{width:40px;height:40px;border-radius:var(--r12);background:linear-gradient(135deg,var(--lime),var(--leaf));display:flex;align-items:center;justify-content:center;font-size:18px}
+.fbrand-name{font-family:var(--fh);font-size:1.15rem;font-weight:800;color:var(--white)}
+.fbrand-desc{font-size:.8rem;line-height:1.7;color:rgba(255,255,255,.45);max-width:230px}
+.fcol{min-width:130px}
+.fcol h4{font-size:.7rem;font-weight:800;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.9px;margin-bottom:12px}
+.fcol a{display:block;font-size:.82rem;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .18s;cursor:pointer}
+.fcol a:hover{color:var(--lime)}
+.footer-bot{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.74rem;color:rgba(255,255,255,.3)}
+
+@media(max-width:1024px){.hero-in{grid-template-columns:1fr}.hero-right{display:none}}
+@media(max-width:900px){.sidebar{display:none}}
+@media(max-width:700px){.hero h1{font-size:2.2rem}.nav-search,.nlink{display:none}.frow,.frow3{grid-template-columns:1fr}.eq-grid,.myeq-grid{grid-template-columns:1fr 1fr}.main-wrap,.page-full{padding:18px 16px}}
+@media(max-width:440px){.eq-grid,.myeq-grid{grid-template-columns:1fr}}
+
+/* NOTIFICATION BELL */
+.notif-wrap{position:relative;flex-shrink:0}
+.notif-bell{width:38px;height:38px;border-radius:50%;background:var(--ghost);border:1.5px solid var(--smoke);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.95rem;color:var(--ink3);transition:all .2s;position:relative}
+.notif-bell:hover{background:rgba(22,163,74,.08);border-color:var(--leaf);color:var(--leaf)}
+.notif-badge{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--rust);color:var(--white);font-size:.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--white);animation:popIn .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+.notif-panel{position:absolute;top:calc(100% + 8px);right:0;width:340px;background:var(--white);border-radius:var(--r16);border:1px solid var(--smoke);box-shadow:var(--sh4);z-index:9998;display:none;max-height:440px;overflow:hidden;flex-direction:column}
+.notif-panel.open{display:flex}
+.notif-ph{padding:14px 16px;border-bottom:1px solid var(--smoke);display:flex;align-items:center;justify-content:space-between}
+.notif-ph-t{font-family:var(--fh);font-weight:800;font-size:.9rem;color:var(--ink);display:flex;align-items:center;gap:7px}
+.notif-mark{font-size:.72rem;color:var(--leaf);font-weight:700;cursor:pointer;border:none;background:none;padding:0}
+.notif-mark:hover{text-decoration:underline}
+.notif-list{overflow-y:auto;flex:1}
+.notif-item{padding:13px 16px;border-bottom:1px solid var(--ghost);display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:background .15s}
+.notif-item:hover{background:var(--ghost)}
+.notif-item.unread{background:rgba(22,163,74,.04);border-left:3px solid var(--leaf)}
+.notif-item.unread .notif-item-title{font-weight:800}
+.notif-ico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.nico-payment{background:rgba(22,163,74,.12)}
+.nico-review{background:rgba(14,165,233,.12)}
+.nico-rental_request{background:rgba(217,119,6,.12)}
+.nico-system{background:rgba(139,92,246,.12)}
+.nico-rental_confirmed{background:rgba(22,163,74,.12)}
+.nico-rental_cancelled{background:rgba(194,68,14,.12)}
+.notif-item-title{font-size:.8rem;color:var(--ink);line-height:1.3;margin-bottom:2px}
+.notif-item-msg{font-size:.72rem;color:var(--mist);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notif-item-time{font-size:.65rem;color:var(--fog);margin-top:3px}
+.notif-empty{padding:32px 16px;text-align:center;color:var(--mist);font-size:.83rem}
+.notif-empty .nei{font-size:2rem;margin-bottom:8px;opacity:.5}
+
+/* REVIEW MODAL */
+.star-picker{display:flex;gap:6px;margin:8px 0 14px}
+.star-picker .sp{font-size:1.8rem;cursor:pointer;transition:transform .15s;color:var(--fog)}
+.star-picker .sp:hover,.star-picker .sp.on{color:var(--amber);transform:scale(1.15)}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="nav" id="mainNav">
+  <div class="nav-wrap">
+    <div class="brand" onclick="showPage('home')">
+      <div class="brand-mark">🌾</div>
+      <div><div class="brand-name">KisanYantra</div><div class="brand-sub">Farm Equipment Rental</div></div>
+    </div>
+    <div class="nav-search"><i class="fas fa-search nsico"></i><input type="text" placeholder="Search tractors, harvesters…" oninput="handleSearch(this.value)" id="nsInput"/></div>
+    <div class="nav-links">
+      <button class="nlink active" id="nl-home" onclick="showPage('home')"><i class="fas fa-home"></i> Home</button>
+      <button class="nlink" id="nl-equipment" onclick="showPage('equipment')"><i class="fas fa-tractor"></i> Equipment</button>
+      <button class="nlink" id="nl-bookings" onclick="showPage('bookings')"><i class="fas fa-calendar-check"></i> My Rentals</button>
+      <button class="nlink" id="nl-myeq" style="display:none" onclick="showPage('myeq')"><i class="fas fa-list"></i> My Listings</button>
+    </div>
+    <div id="navAuth" style="display:flex;gap:7px;flex-shrink:0">
+      <button class="nav-pill np-ghost" onclick="openM('loginModal')">Login</button>
+      <button class="nav-pill np-solid" onclick="openM('registerModal')">Sign Up</button>
+    </div>
+    <div class="notif-wrap" id="notifWrap" style="display:none">
+      <button class="notif-bell" id="notifBell" onclick="toggleNotifPanel()" title="Notifications">
+        <i class="fas fa-bell"></i>
+        <span class="notif-badge" id="notifBadge" style="display:none">0</span>
+      </button>
+      <div class="notif-panel" id="notifPanel">
+        <div class="notif-ph">
+          <div class="notif-ph-t"><i class="fas fa-bell" style="color:var(--leaf)"></i> Notifications</div>
+          <button class="notif-mark" onclick="markAllRead()">Mark all read</button>
+        </div>
+        <div class="notif-list" id="notifList"><div class="notif-empty"><div class="nei">🔔</div>No notifications yet</div></div>
+      </div>
+    </div>
+    <div class="nav-user" id="navUser">
+      <div class="nav-avatar" id="navAv" onclick="showPage('bookings')">R</div>
+      <span class="nav-uname" id="navUname">User</span>
+      <button class="nav-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- RENTED POPUP -->
+<div class="mo" id="rentedPopup">
+  <div class="rp-popup">
+    <div class="rp-hero">
+      <div class="rp-lock">🔒</div>
+      <div class="rp-ttl">Equipment Currently Rented</div>
+      <div class="rp-stl">This item is unavailable right now</div>
+    </div>
+    <div class="rp-body">
+      <div class="rp-eq" id="rpName"></div>
+      <div class="rp-datebox">
+        <div style="font-size:1.5rem">📅</div>
+        <div><div class="rp-datelbl">Available After</div><div class="rp-dateval" id="rpDate">—</div></div>
+      </div>
+      <p class="rp-msg">This equipment is rented till the date shown above. Please try booking after that date or browse other available equipment.</p>
+      <div class="rp-btns">
+        <button class="rp-close" onclick="closeM('rentedPopup')">Close</button>
+        <button class="rp-browse" onclick="closeM('rentedPopup');showPage('equipment')"><i class="fas fa-search"></i> Browse Others</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<div class="psec on" id="page-home">
+  <section class="hero">
+    <div class="hero-in">
+      <div>
+        <div class="hero-eyebrow"><span></span>Karnataka's #1 Farm Equipment Platform</div>
+        <h1>Rent Farm Equipment<br/>with <em>KisanYantra</em></h1>
+        <p class="hero-p">Access 30+ modern agricultural machines at affordable daily rates. Tractors, harvesters, drone sprayers and more — right in your district.</p>
+        <!-- SLOGAN BOX -->
+        <div class="slogan-box">
+          <div class="slogan-track" id="sloganTrack">
+            <div class="slogan-slide active">
+              <span class="slogan-kn">ಕೃಷಿಗೆ ಹೊಸ ಶಕ್ತಿ</span>
+              <span class="slogan-en">New Power for Farming</span>
+            </div>
+            <div class="slogan-slide">
+              <span class="slogan-kn">ಸ್ಮಾರ್ಟ್ ಕೃಷಿಗೆ ಕಿಸಾನ್ಯಂತ್ರ</span>
+              <span class="slogan-en">KisanYantra — Farm Smarter</span>
+            </div>
+            <div class="slogan-slide">
+              <span class="slogan-kn">Farm Smarter with KisanYantra</span>
+              <span class="slogan-en">Right Equipment at the Right Time</span>
+            </div>
+            <div class="slogan-slide">
+              <span class="slogan-kn">Helping Farmers Grow Faster</span>
+              <span class="slogan-en">Affordable · Modern · Reliable</span>
+            </div>
+          </div>
+          <div class="slogan-dots" id="sloganDots">
+            <div class="sdot on" onclick="goSlogan(0)"></div>
+            <div class="sdot" onclick="goSlogan(1)"></div>
+            <div class="sdot" onclick="goSlogan(2)"></div>
+            <div class="sdot" onclick="goSlogan(3)"></div>
+          </div>
+        </div>
+        <!-- END SLOGAN -->
+        <div class="hero-cta">
+          <button class="hcta-p" onclick="showPage('equipment')"><i class="fas fa-tractor"></i> Browse Equipment</button>
+          <button class="hcta-s" onclick="authAndAdd()"><i class="fas fa-plus"></i> List Your Equipment</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><div class="hstat-n">30+</div><div class="hstat-l">Equipment</div></div>
+          <div class="hstat"><div class="hstat-n" style="padding-left:20px">₹200</div><div class="hstat-l" style="padding-left:20px">Starting/day</div></div>
+        </div>
+      </div>
+      <div class="hero-right"><div class="hero-cards-grid" id="heroCards"></div></div>
+    </div>
+  </section>
+
+  <div style="background:var(--white);padding:44px 28px;border-bottom:1px solid var(--smoke)">
+    <div style="max-width:1320px;margin:0 auto;text-align:center;margin-bottom:26px">
+      <h2 style="font-family:var(--fh);font-size:1.8rem;font-weight:800;color:var(--ink)">Browse by Category</h2>
+      <p style="color:var(--mist);margin-top:6px;font-size:.9rem">Find the right equipment for every farming operation</p>
+    </div>
+    <div class="cats-grid" id="homeCatGrid"></div>
+  </div>
+
+  <div style="max-width:1320px;margin:0 auto;padding:44px 28px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px">
+      <div>
+        <h2 style="font-family:var(--fh);font-size:1.55rem;font-weight:800;color:var(--ink)">Featured Equipment</h2>
+        <p style="color:var(--mist);font-size:.84rem;margin-top:4px">Highest rated machines across Karnataka</p>
+      </div>
+      <button class="btn btn-ghost" onclick="showPage('equipment')">View All <i class="fas fa-arrow-right"></i></button>
+    </div>
+    <div id="featGrid" class="eq-grid"></div>
+  </div>
+
+  <div style="background:var(--cream);padding:52px 28px;border-top:1px solid var(--smoke)">
+    <div style="max-width:1320px;margin:0 auto">
+      <div style="text-align:center;margin-bottom:32px">
+        <h2 style="font-family:var(--fh);font-size:1.7rem;font-weight:800;color:var(--ink)">How KisanYantra Works</h2>
+        <p style="color:var(--mist);margin-top:6px;font-size:.9rem">Rent or list equipment in 3 simple steps</p>
+      </div>
+      <div class="hw-grid">
+        <div class="hw-card" data-n="1"><div class="hw-ico">🔍</div><div class="hw-t">Browse & Search</div><div class="hw-p">Explore 30+ equipment across 8 categories. Filter by district, price, availability and condition.</div></div>
+        <div class="hw-card" data-n="2"><div class="hw-ico" style="background:linear-gradient(135deg,var(--amber),#b45309)">💳</div><div class="hw-t">Book & Pay Securely</div><div class="hw-p">Select rental dates and pay via Razorpay — UPI, debit/credit cards, netbanking all supported.</div></div>
+        <div class="hw-card" data-n="3"><div class="hw-ico" style="background:linear-gradient(135deg,var(--sky),#0369a1)">🚜</div><div class="hw-t">Get & Start Farming</div><div class="hw-p">Pick up the equipment, complete your farm work and return. Cancel anytime before start date.</div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- EQUIPMENT PAGE -->
+<div class="psec" id="page-equipment">
+  <div class="cat-strip"><div class="cat-strip-in" id="catStrip"><div class="cpill on" onclick="filterCat(null,this)">🌾 All Equipment</div></div></div>
+  <div class="main-wrap">
+    <aside class="sidebar">
+      <div class="fpanel">
+        <div class="fpanel-title"><div class="ico"><i class="fas fa-sliders-h"></i></div> Filters</div>
+        <div class="fg"><label>District</label><select id="fDist"><option value="">All Districts</option><option>Mysuru</option><option>Ballari</option><option>Bidar</option><option>Mandya</option><option>Davangere</option><option>Tumkur</option></select></div>
+        <div class="fg"><label>Availability</label><select id="fAvail"><option value="">All</option><option value="true">Available Now</option><option value="false">Currently Rented</option></select></div>
+        <div class="fg"><label>Condition</label><select id="fCond"><option value="">Any</option><option>excellent</option><option>good</option><option>fair</option></select></div>
+        <div class="fg"><label>Max Price (₹/day)</label><input type="number" id="fMaxRate" placeholder="e.g. 2000"/></div>
+        <button class="fbtn fa-btn" onclick="applyF()"><i class="fas fa-filter"></i> Apply Filters</button>
+        <button class="fbtn fc-btn" onclick="clearF()"><i class="fas fa-times"></i> Clear All</button>
+      </div>
+      <div class="promo-panel">
+        <h3>Own Equipment?</h3>
+        <p>List your machines and earn income by renting to farmers in your district.</p>
+        <button class="btn btn-full" style="background:rgba(255,255,255,.15);color:var(--white);border:1px solid rgba(255,255,255,.25);font-size:.82rem" onclick="authAndAdd()"><i class="fas fa-plus"></i> List Equipment</button>
+      </div>
+    </aside>
+    <div class="main-col">
+      <div class="grid-bar">
+        <div><div class="grid-title" id="gridTitle">All Equipment</div><div class="grid-meta" id="gridMeta">Loading…</div></div>
+        <select class="sort-dd" id="sortDd" onchange="loadEq()"><option value="">Newest First</option><option value="rating">Top Rated</option><option value="low">Price: Low → High</option><option value="high">Price: High → Low</option></select>
+      </div>
+      <div id="eqGrid" class="eq-grid"><div class="ldr" style="grid-column:1/-1"><div class="spin"></div><span style="margin-left:10px">Loading equipment…</span></div></div>
+      <div id="pgn" class="pgn"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKINGS PAGE -->
+<div class="psec" id="page-bookings">
+  <div class="page-full">
+    <div class="sec-title">My Rentals</div>
+    <div class="sec-sub">Manage all your equipment bookings in one place</div>
+    <div id="bNotLogin" style="display:none"><div class="empty-s"><div class="eico">🔐</div><h3>Login Required</h3><p>Please login to view and manage your equipment rentals.</p><button class="btn btn-primary" onclick="openM('loginModal')"><i class="fas fa-sign-in-alt"></i> Login Now</button></div></div>
+    <div id="bContent">
+      <div class="dtabs">
+        <div class="dtab on" id="tab-bk" onclick="switchTab('bk')"><i class="fas fa-calendar-check"></i> My Bookings</div>
+        <div class="dtab" id="tab-rq" onclick="switchTab('rq')"><i class="fas fa-inbox"></i> Rental Requests</div>
+      </div>
+      <div id="bArea"><div class="ldr"><div class="spin"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MY EQUIPMENT PAGE -->
+<div class="psec" id="page-myeq">
+  <div class="page-full">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:6px">
+      <div><div class="sec-title">My Equipment</div><div class="sec-sub">Manage your listed farm equipment</div></div>
+      <button class="btn btn-primary" onclick="openAddEq()"><i class="fas fa-plus"></i> Add New Equipment</button>
+    </div>
+    <div id="myEqGrid" class="myeq-grid"></div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="mo" id="loginModal">
+  <div class="md"><div class="mhd"><div><div class="mttl">Welcome Back 🌾</div><div class="msub">Login to KisanYantra</div></div><button class="mxbtn" onclick="closeM('loginModal')"><i class="fas fa-times"></i></button></div>
+  <div class="mbody">
+    <div class="fg2"><label>Email <span class="req">*</span></label><input type="email" id="liEmail" placeholder="your@email.com"/></div>
+    <div class="fg2"><label>Password <span class="req">*</span></label><input type="password" id="liPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <button class="btn btn-primary btn-full" onclick="doLogin()" id="liBtn"><i class="fas fa-sign-in-alt"></i> Login to KisanYantra</button>
+    <div class="fdiv">or</div>
+    <p style="text-align:center;font-size:.83rem;color:var(--mist)">No account? <a onclick="closeM('loginModal');openM('registerModal')" style="color:var(--leaf);font-weight:700;cursor:pointer">Register here</a></p>
+  </div></div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="mo" id="registerModal">
+  <div class="md"><div class="mhd"><div><div class="mttl">Join KisanYantra 🌱</div><div class="msub">Create your free account</div></div><button class="mxbtn" onclick="closeM('registerModal')"><i class="fas fa-times"></i></button></div>
+  <div class="mbody">
+    <div class="fg2"><label>Full Name <span class="req">*</span></label><input type="text" id="rgName" placeholder="Your full name"/></div>
+    <div class="frow">
+      <div class="fg2"><label>Email <span class="req">*</span></label><input type="email" id="rgEmail" placeholder="email@example.com"/></div>
+      <div class="fg2"><label>Phone <span class="req">*</span></label><input type="tel" id="rgPhone" placeholder="10-digit number"/></div>
+    </div>
+    <div class="fg2"><label>Password <span class="req">*</span></label><input type="password" id="rgPass" placeholder="Min 6 characters"/></div>
+    <div class="fg2"><label>I want to</label><select id="rgRole"><option value="farmer">Rent Equipment (Farmer)</option><option value="owner">List & Rent Out (Owner)</option></select></div>
+    <div class="frow">
+      <div class="fg2"><label>Village / Town</label><input type="text" id="rgVillage" placeholder="Your village"/></div>
+      <div class="fg2"><label>District</label><select id="rgDist"><option value="">Select</option><option>Mysuru</option><option>Ballari</option><option>Bidar</option><option>Mandya</option><option>Davangere</option><option>Tumkur</option><option>Bengaluru Rural</option><option>Hassan</option><option>Raichur</option></select></div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="doRegister()" id="rgBtn"><i class="fas fa-user-plus"></i> Create Account</button>
+    <div class="fdiv">or</div>
+    <p style="text-align:center;font-size:.83rem;color:var(--mist)">Have account? <a onclick="closeM('registerModal');openM('loginModal')" style="color:var(--leaf);font-weight:700;cursor:pointer">Login here</a></p>
+  </div></div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="mo" id="detModal">
+  <div class="md md-lg"><div class="mhd"><div class="mttl" id="detTitle">Equipment Details</div><button class="mxbtn" onclick="closeM('detModal')"><i class="fas fa-times"></i></button></div>
+  <div class="mbody" id="detBody"><div class="ldr"><div class="spin"></div></div></div></div>
+</div>
+
+<!-- RENT MODAL -->
+<div class="mo" id="rentModal">
+  <div class="md"><div class="mhd"><div><div class="mttl">Book Equipment 📅</div><div class="msub" id="rentSub">Select your rental dates</div></div><button class="mxbtn" onclick="closeM('rentModal')"><i class="fas fa-times"></i></button></div>
+  <div class="mbody">
+    <div class="frow">
+      <div class="fg2"><label>Start Date <span class="req">*</span></label><input type="date" id="rStart" onchange="calcRent()"/></div>
+      <div class="fg2"><label>End Date <span class="req">*</span></label><input type="date" id="rEnd" onchange="calcRent()"/></div>
+    </div>
+    <div class="fg2"><label>Notes (Optional)</label><textarea id="rNotes" placeholder="Pickup instructions, requirements…" rows="2"></textarea></div>
+    <div id="rCalc" style="display:none">
+      <div class="rsumm">
+        <div class="rsrow"><span class="k">Daily Rate</span><span class="v" id="cRate">—</span></div>
+        <div class="rsrow"><span class="k">Number of Days</span><span class="v" id="cDays">—</span></div>
+        <div class="rsrow"><span class="k">Rental Amount</span><span class="v" id="cRent">—</span></div>
+        <div class="rsrow"><span class="k">Security Deposit</span><span class="v" id="cDep">—</span></div>
+        <div class="rsrow tot"><span class="k" style="font-weight:800;color:var(--ink)">Total Payable</span><span class="v" id="cTotal">—</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="mft"><button class="btn btn-outline" onclick="closeM('rentModal')">Cancel</button><button class="btn btn-primary" onclick="createRental()" id="cRentBtn"><i class="fas fa-check-circle"></i> Confirm & Pay</button></div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="mo" id="payModal">
+  <div class="md md-sm"><div class="mhd"><div><div class="mttl">Complete Payment 💳</div><div class="msub">Secure payment via Razorpay</div></div><button class="mxbtn" onclick="closeM('payModal')"><i class="fas fa-times"></i></button></div>
+  <div class="mbody">
+    <div class="pay-hero"><div class="pay-lbl">Total Amount</div><div class="pay-amt" id="payAmt">₹0</div><div class="pay-sub" id="paySub">Including deposit</div></div>
+    <div class="rsumm" id="paySumm" style="margin-bottom:14px"></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:.72rem;color:var(--mist);margin-bottom:14px"><i class="fas fa-lock" style="color:var(--leaf)"></i> 100% Secure — Razorpay Encrypted</div>
+    <button class="rzp-btn" onclick="launchRazorpay()" id="rzpBtn">
+      <svg width="20" height="20" viewBox="0 0 200 200" fill="white"><path d="M100 10 L190 150 L10 150 Z"/></svg>
+      Pay Now with Razorpay
+    </button>
+    <p style="text-align:center;font-size:.7rem;color:var(--fog);margin-top:10px">UPI · Cards · Netbanking · Wallets</p>
+  </div></div>
+</div>
+
+<!-- ADD EQUIPMENT MODAL -->
+<div class="mo" id="addEqModal">
+  <div class="md md-xl">
+    <div class="mhd"><div><div class="mttl" id="addEqTtl">➕ Add New Equipment</div><div class="msub">Upload a real photo and fill in details</div></div><button class="mxbtn" onclick="closeM('addEqModal')"><i class="fas fa-times"></i></button></div>
+    <div class="mbody">
+      <div style="margin-bottom:18px">
+        <label style="display:block;font-size:.7rem;font-weight:700;color:var(--mist);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Equipment Photo <span class="req">*</span></label>
+        <div class="photo-drop" id="photoBox" onclick="document.getElementById('photoInput').click()">
+          <input type="file" id="photoInput" accept="image/*" onchange="onPhoto(event)" style="display:none"/>
+          <div id="photoHolder"><div class="photo-ico">📷</div><div class="photo-txt">Click or drag & drop your equipment photo here</div><div class="photo-hint">JPG, PNG, WEBP — Max 10MB. Upload a real photo of your actual equipment.</div></div>
+          <img id="photoPrev" class="photo-prev" alt="Preview"/>
+        </div>
+        <div id="photoFname" class="photo-fname"></div>
+      </div>
+      <div class="eq-section">
+        <div class="eq-stitle"><i class="fas fa-info-circle" style="color:var(--leaf)"></i> Basic Information</div>
+        <div class="fg2"><label>Equipment Name <span class="req">*</span></label><input type="text" id="eqName" placeholder="e.g. Mahindra 265 DI Tractor — 45 HP"/></div>
+        <div class="frow">
+          <div class="fg2"><label>Category <span class="req">*</span></label><select id="eqCat"><option value="">Select Category</option></select></div>
+          <div class="fg2"><label>Condition</label><select id="eqCond"><option value="excellent">Excellent</option><option value="good" selected>Good</option><option value="fair">Fair</option></select></div>
+        </div>
+        <div class="fg2"><label>Description <span class="req">*</span></label><textarea id="eqDesc" placeholder="Describe HP, features, suitable crops and acreage…" rows="3"></textarea></div>
+      </div>
+      <div class="eq-section">
+        <div class="eq-stitle"><i class="fas fa-rupee-sign" style="color:var(--amber)"></i> Pricing</div>
+        <div class="frow">
+          <div class="fg2"><label>Daily Rate (₹) <span class="req">*</span></label><input type="number" id="eqRate" placeholder="e.g. 1500" min="0"/></div>
+          <div class="fg2"><label>Security Deposit (₹)</label><input type="number" id="eqDep" placeholder="e.g. 5000" min="0" value="0"/></div>
+        </div>
+      </div>
+      <div class="eq-section">
+        <div class="eq-stitle"><i class="fas fa-map-marker-alt" style="color:var(--rust)"></i> Location</div>
+        <div class="frow">
+          <div class="fg2"><label>Village / Town <span class="req">*</span></label><input type="text" id="eqVillage" placeholder="Your village"/></div>
+          <div class="fg2"><label>District <span class="req">*</span></label><select id="eqDist"><option value="">Select</option><option>Mysuru</option><option>Ballari</option><option>Bidar</option><option>Mandya</option><option>Davangere</option><option>Tumkur</option><option>Bengaluru Rural</option><option>Hassan</option><option>Raichur</option></select></div>
+        </div>
+      </div>
+      <div class="eq-section">
+        <div class="eq-stitle"><i class="fas fa-cog" style="color:var(--mist)"></i> Technical Specs</div>
+        <div class="frow"><div class="fg2"><label>Brand</label><input type="text" id="eqBrand" placeholder="e.g. Mahindra"/></div><div class="fg2"><label>Model</label><input type="text" id="eqModel" placeholder="e.g. 265 DI"/></div></div>
+        <div class="frow3">
+          <div class="fg2"><label>Year</label><input type="number" id="eqYear" placeholder="2022" min="1990" max="2025"/></div>
+          <div class="fg2"><label>Horsepower</label><input type="text" id="eqHP" placeholder="45 HP"/></div>
+          <div class="fg2"><label>Fuel Type</label><input type="text" id="eqFuel" placeholder="Diesel"/></div>
+        </div>
+      </div>
+    </div>
+    <div class="mft"><button class="btn btn-outline" onclick="closeM('addEqModal')">Cancel</button><button class="btn btn-primary" onclick="submitEq()" id="addEqBtn"><i class="fas fa-plus-circle"></i> Add Equipment</button></div>
+  </div>
+</div>
+
+<!-- CANCEL MODAL -->
+<div class="mo" id="cancelModal">
+  <div class="md md-sm"><div class="mhd"><div><div class="mttl">Cancel Rental</div><div class="msub" style="color:var(--rust)">This cannot be undone</div></div><button class="mxbtn" onclick="closeM('cancelModal')"><i class="fas fa-times"></i></button></div>
+  <div class="mbody">
+    <div style="display:flex;align-items:center;gap:12px;padding:13px;background:rgba(194,68,14,.07);border-radius:var(--r12);margin-bottom:16px;border:1px solid rgba(194,68,14,.15)">
+      <div style="font-size:1.6rem">⚠️</div>
+      <div><div style="font-weight:800;color:var(--rust);margin-bottom:2px">Confirm Cancellation?</div><div style="font-size:.76rem;color:var(--mist)">Equipment will be released for other farmers.</div></div>
+    </div>
+    <div class="fg2"><label>Reason (Optional)</label><textarea id="cancelR" placeholder="e.g. Weather conditions, found alternative…" rows="3"></textarea></div>
+  </div>
+  <div class="mft"><button class="btn btn-outline" onclick="closeM('cancelModal')">Keep Rental</button><button class="btn btn-danger" onclick="doCancel()" id="doCancelBtn"><i class="fas fa-times-circle"></i> Yes, Cancel</button></div>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="mo" id="reviewModal">
+  <div class="md md-sm"><div class="mhd"><div><div class="mttl">⭐ Rate Your Experience</div><div class="msub" id="revSub">Share your feedback</div></div><button class="mxbtn" onclick="closeM('reviewModal')"><i class="fas fa-times"></i></button></div>
+  <div class="mbody">
+    <div style="margin-bottom:8px">
+      <div style="font-size:.7rem;font-weight:700;color:var(--mist);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Your Rating <span class="req">*</span></div>
+      <div class="star-picker" id="starPicker">
+        <span class="sp" data-v="1" onclick="pickStar(1)">★</span>
+        <span class="sp" data-v="2" onclick="pickStar(2)">★</span>
+        <span class="sp" data-v="3" onclick="pickStar(3)">★</span>
+        <span class="sp" data-v="4" onclick="pickStar(4)">★</span>
+        <span class="sp" data-v="5" onclick="pickStar(5)">★</span>
+      </div>
+    </div>
+    <div class="fg2"><label>Your Review <span style="color:var(--fog);font-weight:400">(optional)</span></label><textarea id="revComment" placeholder="How was your experience with this equipment?" rows="3"></textarea></div>
+    <input type="hidden" id="revEqId"/>
+    <input type="hidden" id="revRentalId"/>
+  </div>
+  <div class="mft"><button class="btn btn-outline" onclick="closeM('reviewModal')">Cancel</button><button class="btn btn-primary" onclick="submitReview()" id="revBtn"><i class="fas fa-paper-plane"></i> Submit Review</button></div>
+  </div>
+</div>
+
+<div class="toast-bag" id="toastBag"></div>
+
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-grid">
+      <div class="fbrand">
+        <div class="fbrand-logo"><div class="fbrand-box">🌾</div><div><div class="fbrand-name">KisanYantra</div><div style="font-size:.58rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.8px">Farm Equipment Rental</div></div></div>
+        <p class="fbrand-desc">Connecting Karnataka farmers with affordable modern agricultural equipment since 2026.</p>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><div class="db-badge">30+ Equipment</div></div>
+      </div>
+      <div class="fcol"><h4>Equipment</h4><a onclick="showPage('equipment')">All Equipment</a><a onclick="filterCatNm('Tractors')">Tractors</a><a onclick="filterCatNm('Harvesters')">Harvesters</a><a onclick="filterCatNm('Irrigation')">Irrigation</a><a onclick="filterCatNm('Sprayers')">Sprayers</a></div>
+      <div class="fcol"><h4>Account</h4><a onclick="openM('loginModal')">Login</a><a onclick="openM('registerModal')">Register</a><a onclick="showPage('bookings')">My Rentals</a><a onclick="authAndAdd()">List Equipment</a></div>
+      <div class="fcol"><h4>Contact</h4><a>📞 1800-123-4567</a><a>📧 help@kisanyantra.in</a><a>📍 Karnataka, India</a></div>
+    </div>
+    <div class="footer-bot"><span>© 2026 KisanYantra. All rights reserved.</span><span>🌾 Made for Karnataka Farmers with ❤️</span></div>
+  </div>
+</footer>
+<script>
+/* SLOGAN ROTATOR */
+(function(){
+  let cur=0,timer;
+  const slides=()=>document.querySelectorAll('.slogan-slide');
+  const dots=()=>document.querySelectorAll('.sdot');
+  window.goSlogan=function(n){
+    const sl=slides(),dt=dots();
+    sl[cur].classList.remove('active');sl[cur].classList.add('exit');
+    dt[cur].classList.remove('on');
+    setTimeout(()=>sl[cur].classList.remove('exit'),560);
+    cur=(n!=null?n:((cur+1)%sl.length));
+    sl[cur].classList.add('active');dt[cur].classList.add('on');
+    clearInterval(timer);timer=setInterval(()=>goSlogan(null),3500);
+  };
+  document.addEventListener('DOMContentLoaded',()=>{timer=setInterval(()=>goSlogan(null),3500);});
+})();
+const API='/api';
+let TOKEN=localStorage.getItem('kisan_token');
+let USER=JSON.parse(localStorage.getItem('kisan_user')||'null');
+let allCats=[],curCat=null,curPage=1,activeTab='bk';
+let curEqId=null,pendingRid=null,cancelRid=null,_rentEq=null;
+const PZ=12;
+
+async function req(path,opts={}){
+  const h={'Content-Type':'application/json'};
+  if(TOKEN)h['Authorization']='Bearer '+TOKEN;
+  try{const r=await fetch(API+path,{...opts,headers:{...h,...(opts.headers||{})}});const data=await r.json();if(r.status===401){TOKEN=null;USER=null;localStorage.removeItem('kisan_token');localStorage.removeItem('kisan_user');updateNav();toast('Session expired. Please login again.','warn');setTimeout(()=>openM('loginModal'),400);return{success:false,message:'Session expired'};}return data;}
+  catch(e){return{success:false,message:'Network error'};}
+}
+async function reqForm(path,fd){
+  const h={};if(TOKEN)h['Authorization']='Bearer '+TOKEN;
+  try{const r=await fetch(API+path,{method:'POST',headers:h,body:fd});return r.json();}
+  catch(e){return{success:false,message:'Network error'};}
+}
+
+function toast(msg,type='success'){
+  const ic={success:'✅',err:'❌',warn:'⚠️',info:'ℹ️'};
+  const t=document.createElement('div');
+  t.className=`toast ${type!=='success'?type:''}`;
+  t.innerHTML=`<span>${ic[type]||'✅'}</span><span class="toast-msg">${msg}</span><span class="toast-x" onclick="this.parentElement.remove()">✕</span>`;
+  document.getElementById('toastBag').appendChild(t);
+  setTimeout(()=>{t.style.cssText+='opacity:0;transform:translateY(10px);transition:all .3s';},3700);
+  setTimeout(()=>t.remove(),4100);
+}
+
+function openM(id){document.getElementById(id).classList.add('on');document.body.style.overflow='hidden';}
+function closeM(id){document.getElementById(id).classList.remove('on');document.body.style.overflow='';}
+document.querySelectorAll('.mo').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeM(o.id);}));
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>40);
+});
+
+function showPage(p){
+  document.querySelectorAll('.psec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nlink').forEach(l=>l.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('on');
+  const nl=document.getElementById('nl-'+p);if(nl)nl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(p==='home')loadHome();
+  if(p==='equipment')loadEq();
+  if(p==='bookings')loadBookings();
+  if(p==='myeq')loadMyEq();
+}
+
+function syncAuthUI(){
+  const a=document.getElementById('navAuth'),u=document.getElementById('navUser');
+  const av=document.getElementById('navAv'),un=document.getElementById('navUname');
+  const meq=document.getElementById('nl-myeq');
+  const nw=document.getElementById('notifWrap');
+  if(USER){
+    a.style.display='none';u.style.display='flex';
+    av.textContent=USER.name[0].toUpperCase();un.textContent=USER.name.split(' ')[0];
+    if(meq)meq.style.display='';
+    if(nw)nw.style.display='';
+    loadNotifications();
+  }else{
+    a.style.display='flex';u.style.display='none';
+    if(meq)meq.style.display='none';
+    if(nw)nw.style.display='none';
+  }
+}
+
+async function doLogin(){
+  const e=document.getElementById('liEmail').value.trim();
+  const p=document.getElementById('liPass').value;
+  if(!e||!p)return toast('Enter email and password','warn');
+  const btn=document.getElementById('liBtn');
+  btn.innerHTML='<div class="spin" style="width:17px;height:17px;border-width:2px;margin-right:7px"></div>Logging in…';btn.disabled=true;
+  const d=await req('/auth/login',{method:'POST',body:JSON.stringify({email:e,password:p})});
+  btn.innerHTML='<i class="fas fa-sign-in-alt"></i> Login to KisanYantra';btn.disabled=false;
+  if(!d.success)return toast(d.message||'Login failed','err');
+  TOKEN=d.token;USER=d.user;
+  localStorage.setItem('kisan_token',TOKEN);localStorage.setItem('kisan_user',JSON.stringify(USER));
+  syncAuthUI();closeM('loginModal');toast('Welcome back, '+USER.name+'! 🌾');
+}
+
+async function doRegister(){
+  const n=document.getElementById('rgName').value.trim();
+  const e=document.getElementById('rgEmail').value.trim();
+  const ph=document.getElementById('rgPhone').value.trim();
+  const p=document.getElementById('rgPass').value;
+  const r=document.getElementById('rgRole').value;
+  const v=document.getElementById('rgVillage').value.trim();
+  const di=document.getElementById('rgDist').value;
+  if(!n||!e||!ph||!p)return toast('Fill all required fields','warn');
+  if(p.length<6)return toast('Password min 6 characters','warn');
+  const btn=document.getElementById('rgBtn');
+  btn.innerHTML='<div class="spin" style="width:17px;height:17px;border-width:2px;margin-right:7px"></div>Creating…';btn.disabled=true;
+  const d=await req('/auth/register',{method:'POST',body:JSON.stringify({name:n,email:e,password:p,phone:ph,role:r,address:{village:v,district:di,state:'Karnataka'}})});
+  btn.innerHTML='<i class="fas fa-user-plus"></i> Create Account';btn.disabled=false;
+  if(!d.success)return toast(d.message||'Registration failed','err');
+  TOKEN=d.token;USER=d.user;
+  localStorage.setItem('kisan_token',TOKEN);localStorage.setItem('kisan_user',JSON.stringify(USER));
+  syncAuthUI();closeM('registerModal');toast('Account created! Welcome 🌱');
+}
+
+function logout(){
+  TOKEN=null;USER=null;
+  localStorage.removeItem('kisan_token');localStorage.removeItem('kisan_user');
+  syncAuthUI();showPage('home');toast('Logged out');
+}
+function authAndAdd(){
+  if(!USER){toast('Please login first','warn');openM('loginModal');return;}
+  openAddEq();
+}
+
+function fd(d){if(!d)return'—';return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}
+function fc(n){return'₹'+Number(n).toLocaleString('en-IN');}
+function starsH(r){
+  const s=Math.round(r*2)/2;let h='';
+  for(let i=1;i<=5;i++){if(i<=s)h+='<i class="fas fa-star"></i>';else if(i-.5===s)h+='<i class="fas fa-star-half-alt"></i>';else h+='<i class="far fa-star"></i>';}
+  return h;
+}
+function getImg(e){
+  if(e.image_url){
+    if(e.image_url.startsWith('/uploads/')||e.image_url.startsWith('/images/'))return e.image_url;
+    if(e.image_url.startsWith('http'))return e.image_url;
+  }
+  const cm={Tractors:'/images/tractor1.png',Harvesters:'/images/harvester1.png',Tillers:'/images/rotavator.png',Sprayers:'/images/sprayer1.png',Irrigation:'/images/pump.png',Threshers:'/images/thresher1.png','Seeders & Drills':'/images/seeddrill.png','Plows & Tillers':'/images/discplow.png'};
+  return cm[e.category?.name]||'/images/tractor1.png';
+}
+
+async function loadCats(){
+  const d=await req('/categories');if(!d.success)return;
+  allCats=d.categories;
+  const strip=document.getElementById('catStrip');
+  strip.innerHTML='<div class="cpill on" onclick="filterCat(null,this)">🌾 All Equipment</div>';
+  allCats.forEach(c=>{const p=document.createElement('div');p.className='cpill';p.innerHTML=`${c.icon} ${c.name}`;p.onclick=()=>filterCat(c._id,p);strip.appendChild(p);});
+  document.getElementById('homeCatGrid').innerHTML=allCats.map(c=>`<div class="cat-tile" onclick="filterCatNm('${c.name}')"><div class="ico">${c.icon}</div><div class="nm">${c.name}</div></div>`).join('');
+  const sel=document.getElementById('eqCat');
+  sel.innerHTML='<option value="">Select Category</option>'+allCats.map(c=>`<option value="${c._id}">${c.icon} ${c.name}</option>`).join('');
+}
+function filterCat(id,el){
+  curCat=id;curPage=1;
+  document.querySelectorAll('.cpill').forEach(p=>p.classList.remove('on'));
+  (el||document.querySelector('.cpill')).classList.add('on');
+  if(document.getElementById('page-equipment').classList.contains('on'))loadEq();
+}
+function filterCatNm(nm){const c=allCats.find(x=>x.name===nm);if(c)curCat=c._id;showPage('equipment');}
+
+async function loadEq(){
+  const g=document.getElementById('eqGrid');
+  g.innerHTML='<div class="ldr" style="grid-column:1/-1"><div class="spin"></div><span style="margin-left:10px">Loading…</span></div>';
+  const p=new URLSearchParams();
+  p.set('page',curPage);p.set('limit',PZ);
+  if(curCat)p.set('category',curCat);
+  const dist=document.getElementById('fDist')?.value;
+  const avail=document.getElementById('fAvail')?.value;
+  const sort=document.getElementById('sortDd')?.value;
+  if(dist)p.set('district',dist);
+  if(avail!==''&&avail!=null)p.set('available',avail);
+  if(sort)p.set('sort',sort);
+  const d=await req('/equipment?'+p);
+  if(!d.success){g.innerHTML='<div class="ldr" style="grid-column:1/-1">Failed to load. Is server running?</div>';return;}
+  const maxR=parseFloat(document.getElementById('fMaxRate')?.value)||Infinity;
+  const cond=document.getElementById('fCond')?.value;
+  const list=d.equipment.filter(e=>(!cond||e.condition===cond)&&e.daily_rate<=maxR);
+  document.getElementById('gridMeta').textContent=`${d.total} equipment found`;
+  document.getElementById('gridTitle').textContent=curCat?(allCats.find(c=>c._id===curCat)?.name||'Equipment'):'All Equipment';
+  if(!list.length){g.innerHTML=`<div class="empty-s" style="grid-column:1/-1"><div class="eico">🔍</div><h3>No Equipment Found</h3><p>Try different filters.</p><button class="btn btn-ghost" onclick="clearF()"><i class="fas fa-times"></i> Clear</button></div>`;return;}
+  g.innerHTML=list.map(eCard).join('');
+  renderPgn(d.pages);
+}
+
+function eCard(e){
+  const av=e.is_available,till=e.rented_till?fd(e.rented_till):null;
+  const src=getImg(e);
+  const mine=USER&&(e.owner?._id||e.owner)===USER._id;
+  return `<div class="ecard" onclick="openDet('${e._id}')">
+    ${mine?'<div class="ecard-mine">Mine</div>':''}
+    <div class="ecard-img">
+      <img src="${src}" alt="${e.name}" loading="lazy" onerror="this.onerror=null;this.src='/images/tractor1.png'"/>
+      <div class="ecard-img-ov"></div>
+      <div class="ebadges">
+        <span class="ebadge ${av?'eb-av':'eb-rn'}">${av?'✓ Available':'🔒 Rented'}</span>
+        ${e.category?`<span class="ebadge eb-ct">${e.category.icon||''} ${e.category.name}</span>`:''}
+      </div>
+    </div>
+    <div class="ecard-body">
+      <div class="ecard-name">${e.name}</div>
+      <div class="ecard-loc"><i class="fas fa-map-marker-alt"></i> ${e.location?.district||'—'}, Karnataka</div>
+      <div class="ecard-stars"><div class="stars">${starsH(e.rating||0)}</div><span class="rcount">${e.rating||0} (${e.total_reviews||0})</span></div>
+      <div class="ecard-price"><span class="price-n">${fc(e.daily_rate)}</span><span class="price-u">/ day</span></div>
+      ${!av&&till?`<div class="rented-pill"><i class="fas fa-clock"></i> After ${till}</div>`:''}
+      <div class="ecard-acts">
+        <button class="ea ${av?'ea-p':'ea-g'}" onclick="event.stopPropagation();${av?`openRent('${e._id}')`:`showRPop('${e.name.replace(/'/g,'')}','${e.rented_till||''}')`}">
+          ${av?'<i class="fas fa-calendar-plus"></i> Rent Now':'<i class="fas fa-clock"></i> Check Date'}
+        </button>
+        <button class="ea ea-o" onclick="event.stopPropagation();openDet('${e._id}')"><i class="fas fa-info"></i></button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderPgn(tp){
+  const bar=document.getElementById('pgn');if(tp<=1){bar.innerHTML='';return;}
+  let h='';
+  if(curPage>1)h+=`<button class="pbn" onclick="goPage(${curPage-1})"><i class="fas fa-chevron-left"></i></button>`;
+  for(let i=1;i<=tp;i++)h+=`<button class="pbn ${i===curPage?'on':''}" onclick="goPage(${i})">${i}</button>`;
+  if(curPage<tp)h+=`<button class="pbn" onclick="goPage(${curPage+1})"><i class="fas fa-chevron-right"></i></button>`;
+  bar.innerHTML=h;
+}
+function goPage(p){curPage=p;loadEq();window.scrollTo({top:280,behavior:'smooth'});}
+
+function handleSearch(q){
+  clearTimeout(window._st);
+  window._st=setTimeout(async()=>{
+    if(!q.trim()){loadEq();return;}
+    const d=await req('/equipment?search='+encodeURIComponent(q));
+    if(d.success){showPage('equipment');document.getElementById('eqGrid').innerHTML=d.equipment.length?d.equipment.map(eCard).join(''):`<div class="empty-s" style="grid-column:1/-1"><div class="eico">🔍</div><h3>No Results</h3><p>No equipment for "${q}"</p></div>`;}
+  },400);
+}
+function applyF(){curPage=1;loadEq();}
+function clearF(){
+  ['fDist','fAvail','fCond','fMaxRate','sortDd'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  curCat=null;document.querySelectorAll('.cpill').forEach(p=>p.classList.remove('on'));document.querySelector('.cpill').classList.add('on');loadEq();
+}
+
+function showRPop(name,till){
+  document.getElementById('rpName').textContent=name;
+  document.getElementById('rpDate').textContent=till?fd(till):'Date not set';
+  openM('rentedPopup');
+}
+
+async function openDet(id){
+  openM('detModal');
+  document.getElementById('detBody').innerHTML='<div class="ldr"><div class="spin"></div></div>';
+  const d=await req('/equipment/'+id);
+  if(!d.success){document.getElementById('detBody').innerHTML='<p style="padding:20px">Failed to load.</p>';return;}
+  const e=d.equipment,av=e.is_available,till=e.rented_till?fd(e.rented_till):null;
+  const src=getImg(e);
+  const cc={excellent:'rgba(22,163,74,.1)',good:'rgba(14,165,233,.1)',fair:'rgba(217,119,6,.1)'}[e.condition]||'var(--ghost)';
+  const ct={excellent:'var(--forest)',good:'var(--sky)',fair:'var(--amber)'}[e.condition]||'var(--mist)';
+  document.getElementById('detTitle').textContent=e.name;
+  document.getElementById('detBody').innerHTML=`
+    <img class="det-img" src="${src}" alt="${e.name}" onerror="this.src='/images/tractor1.png'"/>
+    <div class="det-cat-badge">${e.category?.icon||'🌾'} ${e.category?.name||'Equipment'}</div>
+    <div class="det-name">${e.name}</div>
+    <div class="det-loc"><i class="fas fa-map-marker-alt"></i> ${e.location?.village||'—'}, ${e.location?.district||'—'}, Karnataka</div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+      <div class="stars">${starsH(e.rating||0)}</div>
+      <span style="font-size:.76rem;color:var(--mist)">${e.rating||0} (${e.total_reviews||0} reviews)</span>
+      <span style="background:${cc};color:${ct};border:1px solid ${ct}40;padding:3px 10px;border-radius:var(--r99);font-size:.68rem;font-weight:800;text-transform:capitalize">${e.condition}</span>
+    </div>
+    <div class="det-pricebox">
+      <div><div style="font-size:.68rem;color:var(--leaf);font-weight:800;text-transform:uppercase;margin-bottom:3px">Daily Rate</div><div class="det-price-main">${fc(e.daily_rate)}<span style="font-size:.78rem;color:var(--fog);font-weight:400">/day</span></div></div>
+      <div style="text-align:right"><div style="font-size:.68rem;color:var(--mist);font-weight:700;text-transform:uppercase;margin-bottom:3px">Security Deposit</div><div style="font-weight:800;color:var(--ink2);font-size:1.05rem">${fc(e.deposit||0)}</div></div>
+    </div>
+    <div class="det-avail ${av?'da-yes':'da-no'}">
+      <i class="fas ${av?'fa-check-circle':'fa-lock'}" style="font-size:1.05rem;color:${av?'var(--leaf)':'var(--rust)'}"></i>
+      <div><strong style="font-size:.9rem;color:${av?'var(--forest)':'var(--rust)'}">${av?'Available Now':'Currently Rented'}</strong>${!av&&till?`<div style="font-size:.74rem;color:var(--mist)">Available after <strong>${till}</strong></div>`:av?`<div style="font-size:.74rem;color:var(--mist)">${e.total_rentals||0} successful rentals</div>`:''}</div>
+    </div>
+    <p class="det-desc">${e.description}</p>
+    <div class="specs-wrap">
+      ${e.specs?.brand?`<div class="spec-chip"><div class="spec-k">Brand</div><div class="spec-v">${e.specs.brand}</div></div>`:''}
+      ${e.specs?.model?`<div class="spec-chip"><div class="spec-k">Model</div><div class="spec-v">${e.specs.model}</div></div>`:''}
+      ${e.specs?.year?`<div class="spec-chip"><div class="spec-k">Year</div><div class="spec-v">${e.specs.year}</div></div>`:''}
+      ${e.specs?.horsepower?`<div class="spec-chip"><div class="spec-k">Power</div><div class="spec-v">${e.specs.horsepower}</div></div>`:''}
+      ${e.specs?.fuel_type?`<div class="spec-chip"><div class="spec-k">Fuel</div><div class="spec-v">${e.specs.fuel_type}</div></div>`:''}
+    </div>
+    ${e.owner?`<div class="owner-chip"><div class="ow-av">${e.owner.name?.[0]?.toUpperCase()||'O'}</div><div><div style="font-weight:800;font-size:.88rem;color:var(--ink)">${e.owner.name}</div><div style="font-size:.75rem;color:var(--mist)"><i class="fas fa-phone"></i> ${e.owner.phone||'—'} · <i class="fas fa-map-marker-alt"></i> ${e.owner.address?.district||'—'}</div></div></div>`:''}
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      ${av?`<button class="btn btn-primary" style="flex:1" onclick="closeM('detModal');openRent('${e._id}')"><i class="fas fa-calendar-plus"></i> Book This Equipment</button>`
+          :`<button class="btn btn-ghost" style="flex:1;cursor:default" disabled><i class="fas fa-lock"></i> Rented${till?' till '+till:''}</button>`}
+      <button class="btn btn-outline" onclick="closeM('detModal')"><i class="fas fa-times"></i> Close</button>
+    </div>`;
+}
+
+function openRent(id){
+  if(!USER){toast('Login to book equipment','warn');openM('loginModal');return;}
+  curEqId=id;
+  ['rStart','rEnd','rNotes'].forEach(x=>document.getElementById(x).value='');
+  document.getElementById('rCalc').style.display='none';
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('rStart').min=today;document.getElementById('rEnd').min=today;
+  req('/equipment/'+id).then(d=>{if(d.success){_rentEq=d.equipment;document.getElementById('rentSub').textContent=d.equipment.name;calcRent();}});
+  openM('rentModal');
+}
+function calcRent(){
+  const eq=_rentEq;if(!eq)return;
+  const s=document.getElementById('rStart').value,e=document.getElementById('rEnd').value;
+  if(!s||!e){document.getElementById('rCalc').style.display='none';return;}
+  const days=Math.ceil((new Date(e)-new Date(s))/86400000);
+  if(days<1){document.getElementById('rCalc').style.display='none';return;}
+  const ra=days*eq.daily_rate,tot=ra+(eq.deposit||0);
+  document.getElementById('cRate').textContent=fc(eq.daily_rate);
+  document.getElementById('cDays').textContent=days+' day'+(days>1?'s':'');
+  document.getElementById('cRent').textContent=fc(ra);
+  document.getElementById('cDep').textContent=fc(eq.deposit||0);
+  document.getElementById('cTotal').textContent=fc(tot);
+  document.getElementById('rCalc').style.display='block';
+}
+async function createRental(){
+  const s=document.getElementById('rStart').value,e=document.getElementById('rEnd').value,n=document.getElementById('rNotes').value;
+  if(!s||!e)return toast('Select start and end dates','warn');
+  if(new Date(e)<=new Date(s))return toast('End date must be after start date','warn');
+  const btn=document.getElementById('cRentBtn');
+  btn.innerHTML='<div class="spin" style="width:17px;height:17px;border-width:2px;margin-right:7px"></div>Booking…';btn.disabled=true;
+  const d=await req('/rentals',{method:'POST',body:JSON.stringify({equipment_id:curEqId,start_date:s,end_date:e,notes:n})});
+  btn.innerHTML='<i class="fas fa-check-circle"></i> Confirm & Pay';btn.disabled=false;
+  if(!d.success){
+    if(d.is_rented){closeM('rentModal');showRPop(_rentEq?.name||'',d.rented_till||'');}
+    else toast(d.message||'Booking failed','err');return;
+  }
+  pendingRid=d.rental._id;closeM('rentModal');openPayModal(d.rental);
+}
+
+function openPayModal(r){
+  const eq=r.equipment||{};
+  document.getElementById('payAmt').textContent=fc(r.total_amount);
+  document.getElementById('paySub').textContent=`${r.total_days} day${r.total_days>1?'s':''} + deposit`;
+  document.getElementById('paySumm').innerHTML=`
+    <div class="rsrow"><span class="k">Equipment</span><span class="v">${eq.name||'—'}</span></div>
+    <div class="rsrow"><span class="k">Start</span><span class="v">${fd(r.start_date)}</span></div>
+    <div class="rsrow"><span class="k">End</span><span class="v">${fd(r.end_date)}</span></div>
+    <div class="rsrow"><span class="k">Rental Amount</span><span class="v">${fc(r.rental_amount)}</span></div>
+    <div class="rsrow"><span class="k">Deposit</span><span class="v">${fc(r.deposit)}</span></div>
+    <div class="rsrow tot"><span class="k" style="font-weight:800;color:var(--ink)">Total</span><span class="v">${fc(r.total_amount)}</span></div>`;
+  openM('payModal');
+}
+
+async function launchRazorpay(){
+  if(!pendingRid)return toast('No pending rental','err');
+  const btn=document.getElementById('rzpBtn');
+  btn.innerHTML='<div class="spin" style="width:20px;height:20px;border-width:2px;border-top-color:#fff;margin-right:9px"></div>Creating order…';btn.disabled=true;
+  const d=await req('/payments/create-order',{method:'POST',body:JSON.stringify({rental_id:pendingRid})});
+  btn.innerHTML='<svg width="20" height="20" viewBox="0 0 200 200" fill="white"><path d="M100 10 L190 150 L10 150 Z"/></svg> Pay Now with Razorpay';btn.disabled=false;
+  if(!d.success)return toast(d.message||'Failed to create order','err');
+  closeM('payModal');
+  setTimeout(()=>{
+    const rzp=new Razorpay({
+      key:d.key_id,amount:d.order.amount,currency:d.order.currency||'INR',
+      name:'KisanYantra',description:'Farm Equipment Rental',order_id:d.order.id,
+      prefill:{name:USER?.name||'',email:USER?.email||''},
+      theme:{color:'#16a34a'},
+      handler:async function(resp){
+        toast('Verifying payment…','info');
+        const v=await req('/payments/verify',{method:'POST',body:JSON.stringify({rental_id:pendingRid,razorpay_payment_id:resp.razorpay_payment_id,razorpay_order_id:resp.razorpay_order_id,razorpay_signature:resp.razorpay_signature})});
+        if(v.success){
+          toast('🎉 Payment successful! Booking confirmed!');
+          loadBookings();showPage('bookings');
+          // Prompt customer to review the equipment they just paid for
+          setTimeout(()=>{
+            if(_rentEq && _rentEq._id){
+              openReview(pendingRid, _rentEq.name||'Equipment', _rentEq._id);
+            }
+          },1500);
+        }
+        else toast('Verification failed: '+v.message,'err');
+      },
+      modal:{ondismiss:function(){toast('Payment cancelled. Booking on hold.','warn');}}
+    });
+    rzp.on('payment.failed',r=>toast('Payment failed: '+r.error.description,'err'));
+    rzp.open();
+  },300);
+}
+
+function switchTab(t){
+  activeTab=t;
+  document.querySelectorAll('.dtab').forEach(x=>x.classList.remove('on'));
+  document.getElementById('tab-'+t).classList.add('on');
+  loadBookings();
+}
+async function loadBookings(){
+  const nl=document.getElementById('bNotLogin'),bc=document.getElementById('bContent');
+  if(!USER){nl.style.display='block';bc.style.display='none';return;}
+  nl.style.display='none';bc.style.display='block';
+  const area=document.getElementById('bArea');
+  area.innerHTML='<div class="ldr"><div class="spin"></div></div>';
+  const ep=activeTab==='bk'?'/rentals/my/bookings':'/rentals/my/requests';
+  const d=await req(ep);
+  if(!d.success){area.innerHTML='<div class="empty-s"><div class="eico">❌</div><h3>Failed to load</h3></div>';return;}
+  if(!d.rentals.length){
+    area.innerHTML=`<div class="empty-s"><div class="eico">${activeTab==='bk'?'📦':'📥'}</div><h3>${activeTab==='bk'?'No Bookings Yet':'No Requests Yet'}</h3><p>${activeTab==='bk'?'Browse equipment and make your first booking.':'No rental requests yet.'}</p>${activeTab==='bk'?'<button class="btn btn-primary" onclick="showPage(\'equipment\')"><i class="fas fa-tractor"></i> Browse Equipment</button>':''}</div>`;
+    return;
+  }
+  area.innerHTML=d.rentals.map(bCard).join('');
+}
+
+function bCard(r){
+  const eq=r.equipment||{},other=activeTab==='bk'?r.owner:r.renter;
+  const oL=activeTab==='bk'?'Owner':'Renter';
+  const canCancel=!['completed','cancelled','rejected'].includes(r.status);
+  const canPay=r.payment_status==='pending'&&['pending','confirmed'].includes(r.status);
+  const sIco={pending:'⏳',confirmed:'✅',active:'🚜',completed:'🏁',cancelled:'❌',rejected:'🚫'}[r.status]||'•';
+  const src=getImg(eq);
+  return `<div class="bcard">
+    <div class="bcard-top">
+      <img class="bcard-img" src="${src}" onerror="this.src='/images/tractor1.png'" alt="${eq.name||'Equipment'}"/>
+      <div style="flex:1">
+        <div class="bcard-name">${eq.name||'Equipment'}</div>
+        <div class="bcard-meta">
+          <span class="bst bst-${r.status}">${sIco} ${r.status?.toUpperCase()}</span>
+          <span><i class="fas fa-map-marker-alt"></i> ${eq.location?.district||'—'}</span>
+          <span>${oL}: ${other?.name||'—'}</span>
+          ${r.payment_status==='paid'?'<span class="paid-tag"><i class="fas fa-check-circle"></i> Paid</span>':''}
+        </div>
+      </div>
+    </div>
+    <div class="bcard-det">
+      <div><div class="bd-lbl">Start</div><div class="bd-val">${fd(r.start_date)}</div></div>
+      <div><div class="bd-lbl">End</div><div class="bd-val">${fd(r.end_date)}</div></div>
+      <div><div class="bd-lbl">Days</div><div class="bd-val">${r.total_days}</div></div>
+      <div><div class="bd-lbl">Rental</div><div class="bd-val">${fc(r.rental_amount)}</div></div>
+      <div><div class="bd-lbl">Deposit</div><div class="bd-val">${fc(r.deposit||0)}</div></div>
+      <div><div class="bd-lbl">Total</div><div class="bd-val" style="color:var(--forest)">${fc(r.total_amount)}</div></div>
+    </div>
+    <div class="bcard-acts">
+      ${canPay?`<button class="btn btn-amber btn-sm" onclick="pendingRid='${r._id}';openPayModal(${JSON.stringify(r).replace(/</g,'&lt;')})"><i class="fas fa-credit-card"></i> Pay Now</button>`:''}
+      ${canCancel?`<button class="btn btn-danger btn-sm" onclick="openCancel('${r._id}')"><i class="fas fa-times-circle"></i> Cancel Rental</button>`:''}
+      ${activeTab==='rq'&&r.status==='pending'?`<button class="btn btn-primary btn-sm" onclick="updSt('${r._id}','confirmed')"><i class="fas fa-check"></i> Confirm</button><button class="btn btn-outline btn-sm" onclick="updSt('${r._id}','rejected')"><i class="fas fa-times"></i> Reject</button>`:''}
+      ${r.status==='confirmed'?`<button class="btn btn-primary btn-sm" onclick="updSt('${r._id}','active')"><i class="fas fa-play"></i> Active</button>`:''}
+      ${r.status==='active'?`<button class="btn btn-ghost btn-sm" onclick="updSt('${r._id}','completed')"><i class="fas fa-flag-checkered"></i> Complete</button>`:''}
+      ${activeTab==='bk'&&r.payment_status==='paid'?`<button class="btn btn-outline btn-sm" style="border-color:var(--amber);color:var(--amber)" onclick="openReview('${r._id}','${(r.equipment?.name||'Equipment').replace(/'/g,'')}','${r.equipment?._id||''}')"><i class="fas fa-star"></i> Write Review</button>`:''}
+    </div>
+    ${r.cancel_reason?`<div class="cancel-note"><i class="fas fa-info-circle"></i> ${r.cancel_reason}</div>`:''}
+  </div>`;
+}
+
+function openCancel(id){cancelRid=id;document.getElementById('cancelR').value='';openM('cancelModal');}
+async function doCancel(){
+  const r=document.getElementById('cancelR').value.trim();
+  const btn=document.getElementById('doCancelBtn');
+  btn.innerHTML='<div class="spin" style="width:17px;height:17px;border-width:2px;margin-right:7px"></div>Cancelling…';btn.disabled=true;
+  const d=await req('/rentals/'+cancelRid+'/cancel',{method:'PUT',body:JSON.stringify({cancel_reason:r||'Cancelled by user'})});
+  btn.innerHTML='<i class="fas fa-times-circle"></i> Yes, Cancel';btn.disabled=false;
+  if(!d.success)return toast(d.message||'Failed','err');
+  closeM('cancelModal');toast('Rental cancelled. Equipment released.','info');loadBookings();loadEq();
+}
+async function updSt(id,status){
+  const d=await req('/rentals/'+id+'/status',{method:'PUT',body:JSON.stringify({status})});
+  if(!d.success)return toast(d.message||'Failed','err');
+  toast('Updated to '+status+' ✅');loadBookings();
+}
+
+async function loadMyEq(){
+  if(!USER){showPage('home');openM('loginModal');return;}
+  const g=document.getElementById('myEqGrid');
+  g.innerHTML='<div class="ldr"><div class="spin"></div></div>';
+  const d=await req('/equipment/my');
+  if(!d.success){g.innerHTML='<div class="empty-s"><div class="eico">❌</div><h3>Failed</h3></div>';return;}
+  if(!d.equipment.length){g.innerHTML=`<div class="empty-s" style="grid-column:1/-1"><div class="eico">🚜</div><h3>No Equipment Listed</h3><p>Add your first equipment to start earning.</p><button class="btn btn-primary" onclick="openAddEq()"><i class="fas fa-plus"></i> Add Equipment</button></div>`;return;}
+  g.innerHTML=d.equipment.map(e=>`
+    <div class="mycard">
+      <div class="mycard-img">
+        <img src="${getImg(e)}" alt="${e.name}" style="width:100%;height:100%;object-fit:cover" onerror="this.src='/images/tractor1.png'"/>
+        <div style="position:absolute;top:8px;left:8px"><span class="ebadge ${e.is_available?'eb-av':'eb-rn'}">${e.is_available?'Available':'Rented'}</span></div>
+      </div>
+      <div class="mycard-body">
+        <div class="mycard-name">${e.name}</div>
+        <div style="font-size:.72rem;color:var(--mist);margin-bottom:4px"><i class="fas fa-map-marker-alt"></i> ${e.location?.district||'—'} · ${e.category?.icon||''} ${e.category?.name||''}</div>
+        <div class="mycard-price">${fc(e.daily_rate)}<span style="font-size:.7rem;font-weight:400;color:var(--fog)">/day</span></div>
+        <div style="font-size:.7rem;color:var(--fog);margin-top:2px">⭐ ${e.rating||0} · ${e.total_rentals||0} rentals</div>
+        <div class="mycard-acts">
+          <button class="btn btn-ghost btn-sm" onclick="openDet('${e._id}')"><i class="fas fa-eye"></i> View</button>
+          <button class="btn btn-danger btn-sm" onclick="delEq('${e._id}','${e.name.replace(/'/g,'')}')"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openAddEq(){
+  if(!USER){toast('Please login first','warn');openM('loginModal');return;}
+  ['eqName','eqDesc','eqRate','eqDep','eqVillage','eqBrand','eqModel','eqYear','eqHP','eqFuel'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('eqCat').value='';document.getElementById('eqCond').value='good';document.getElementById('eqDist').value='';
+  document.getElementById('photoInput').value='';
+  document.getElementById('photoPrev').style.display='none';
+  document.getElementById('photoHolder').style.display='block';
+  document.getElementById('photoFname').style.display='none';
+  openM('addEqModal');
+}
+
+function onPhoto(ev){
+  const f=ev.target.files[0];if(!f)return;
+  if(f.size>10*1024*1024)return toast('File too large. Max 10MB.','err');
+  const r=new FileReader();
+  r.onload=e=>{
+    const p=document.getElementById('photoPrev');
+    p.src=e.target.result;p.style.display='block';
+    document.getElementById('photoHolder').style.display='none';
+    const fn=document.getElementById('photoFname');
+    fn.textContent='✓ '+f.name+' ('+Math.round(f.size/1024)+'KB)';fn.style.display='block';
+  };r.readAsDataURL(f);
+}
+
+const pbox=document.getElementById('photoBox');
+pbox.addEventListener('dragover',e=>{e.preventDefault();pbox.classList.add('drag-on');});
+pbox.addEventListener('dragleave',()=>pbox.classList.remove('drag-on'));
+pbox.addEventListener('drop',e=>{
+  e.preventDefault();pbox.classList.remove('drag-on');
+  const f=e.dataTransfer.files[0];
+  if(f&&f.type.startsWith('image/')){
+    const dt=new DataTransfer();dt.items.add(f);
+    document.getElementById('photoInput').files=dt.files;
+    onPhoto({target:{files:dt.files}});
+  }
+});
+
+async function submitEq(){
+  const name=document.getElementById('eqName').value.trim();
+  const cat=document.getElementById('eqCat').value;
+  const desc=document.getElementById('eqDesc').value.trim();
+  const rate=document.getElementById('eqRate').value;
+  const village=document.getElementById('eqVillage').value.trim();
+  const dist=document.getElementById('eqDist').value;
+  if(!name||!cat||!desc||!rate||!village||!dist)return toast('Fill all required (*) fields','warn');
+  const btn=document.getElementById('addEqBtn');
+  btn.innerHTML='<div class="spin" style="width:17px;height:17px;border-width:2px;margin-right:7px"></div>Saving…';btn.disabled=true;
+  const formData=new FormData();
+  formData.append('name',name);formData.append('category',cat);formData.append('description',desc);
+  formData.append('daily_rate',rate);formData.append('deposit',document.getElementById('eqDep').value||'0');
+  formData.append('condition',document.getElementById('eqCond').value);
+  formData.append('village',village);formData.append('district',dist);formData.append('state','Karnataka');
+  formData.append('brand',document.getElementById('eqBrand').value);
+  formData.append('model',document.getElementById('eqModel').value);
+  formData.append('year',document.getElementById('eqYear').value);
+  formData.append('horsepower',document.getElementById('eqHP').value);
+  formData.append('fuel_type',document.getElementById('eqFuel').value);
+  const photo=document.getElementById('photoInput').files[0];
+  if(photo)formData.append('photo',photo);
+  const d=await reqForm('/equipment',formData);
+  btn.innerHTML='<i class="fas fa-plus-circle"></i> Add Equipment';btn.disabled=false;
+  if(!d.success)return toast(d.message||'Failed to add equipment','err');
+  closeM('addEqModal');toast('Equipment added successfully! 🚜');
+  loadMyEq();showPage('myeq');loadEq();
+}
+
+async function delEq(id,nm){
+  if(!confirm('Delete "'+nm+'"? This cannot be undone.'))return;
+  const d=await req('/equipment/'+id,{method:'DELETE'});
+  if(!d.success)return toast(d.message||'Failed','err');
+  toast('Equipment deleted');loadMyEq();
+}
+
+async function loadHome(){
+  const d=await req('/equipment?sort=rating&limit=8');
+  if(!d.success)return;
+  const list=d.equipment.slice(0,6);
+  document.getElementById('featGrid').innerHTML=list.map(eCard).join('');
+  document.getElementById('heroCards').innerHTML=list.slice(0,4).map(e=>`
+    <div class="hcard">
+      <div class="hcard-img"><img src="${getImg(e)}" alt="${e.name}" onerror="this.src='/images/tractor1.png'"/></div>
+      <div class="hcard-cat">${e.category?.icon||'🌾'} ${e.category?.name||''}</div>
+      <div class="hcard-name">${e.name.split(' ').slice(0,4).join(' ')}</div>
+      <div class="hcard-price">${fc(e.daily_rate)}/day · ${e.location?.district||'—'}</div>
+    </div>`).join('');
+}
+
+/* ─── NOTIFICATIONS ─── */
+let _notifOpen=false;
+async function loadNotifications(){
+  if(!USER)return;
+  const d=await req('/notifications');
+  if(!d.success)return;
+  const badge=document.getElementById('notifBadge');
+  if(d.unread>0){badge.textContent=d.unread>9?'9+':d.unread;badge.style.display='flex';}else{badge.style.display='none';}
+  const list=document.getElementById('notifList');
+  if(!d.notifications.length){list.innerHTML='<div class="notif-empty"><div class="nei">🔔</div>No notifications yet</div>';return;}
+  const typeIco={payment:'💰',review:'⭐',rental_request:'📦',rental_confirmed:'✅',rental_cancelled:'❌',system:'🔔'};
+  list.innerHTML=d.notifications.map(n=>{
+    const ago=timeAgo(n.createdAt);
+    return `<div class="notif-item ${n.is_read?'':'unread'}" onclick="handleNotifClick('${n._id}','${n.link||''}')">
+      <div class="notif-ico nico-${n.type}">${typeIco[n.type]||'🔔'}</div>
+      <div style="flex:1;min-width:0">
+        <div class="notif-item-title">${n.title}</div>
+        <div class="notif-item-msg">${n.message}</div>
+        <div class="notif-item-time">${ago}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+async function handleNotifClick(id,link){
+  await req('/notifications/'+id+'/read',{method:'PUT'});
+  closeNotifPanel();
+  loadNotifications();
+  if(link==='bookings'||link==='myeq'||link==='home'||link==='equipment')showPage(link);
+}
+async function markAllRead(){
+  await req('/notifications/read-all',{method:'PUT'});
+  loadNotifications();
+}
+function toggleNotifPanel(){
+  const p=document.getElementById('notifPanel');
+  _notifOpen=!_notifOpen;
+  if(_notifOpen){p.classList.add('open');loadNotifications();}else{p.classList.remove('open');}
+}
+function closeNotifPanel(){
+  _notifOpen=false;
+  document.getElementById('notifPanel')?.classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  const wrap=document.getElementById('notifWrap');
+  if(wrap&&!wrap.contains(e.target))closeNotifPanel();
+});
+function timeAgo(dt){
+  const s=Math.floor((Date.now()-new Date(dt))/1000);
+  if(s<60)return 'Just now';
+  if(s<3600)return Math.floor(s/60)+'m ago';
+  if(s<86400)return Math.floor(s/3600)+'h ago';
+  return Math.floor(s/86400)+'d ago';
+}
+
+/* ─── REVIEWS ─── */
+let _revRating=0;
+function openReview(rentalId,eqName,eqId){
+  if(!USER){toast('Login to submit a review','warn');openM('loginModal');return;}
+  _revRating=0;
+  document.getElementById('revEqId').value=eqId;
+  document.getElementById('revRentalId').value=rentalId;
+  document.getElementById('revSub').textContent=eqName||'Equipment';
+  document.getElementById('revComment').value='';
+  document.querySelectorAll('.star-picker .sp').forEach(s=>s.classList.remove('on'));
+  openM('reviewModal');
+}
+function pickStar(v){
+  _revRating=v;
+  document.querySelectorAll('.star-picker .sp').forEach(s=>{
+    s.classList.toggle('on',parseInt(s.dataset.v)<=v);
+  });
+}
+async function submitReview(){
+  if(!_revRating)return toast('Please select a rating (1-5 stars)','warn');
+  const eqId=document.getElementById('revEqId').value;
+  const rentalId=document.getElementById('revRentalId').value;
+  const comment=document.getElementById('revComment').value.trim();
+  if(!eqId)return toast('Equipment ID missing','err');
+  const btn=document.getElementById('revBtn');
+  btn.innerHTML='<div class="spin" style="width:17px;height:17px;border-width:2px;margin-right:7px"></div>Submitting…';btn.disabled=true;
+  const d=await req('/reviews',{method:'POST',body:JSON.stringify({equipment_id:eqId,rating:_revRating,comment,rental_id:rentalId||undefined})});
+  btn.innerHTML='<i class="fas fa-paper-plane"></i> Submit Review';btn.disabled=false;
+  if(!d.success)return toast(d.message||'Failed to submit review','err');
+  closeM('reviewModal');
+  toast('⭐ Review submitted! Thank you for your feedback.');
+  loadNotifications();
+  loadEq();
+}
+
+(async function(){
+  syncAuthUI();
+  await loadCats();
+  loadHome();
+})();
+
+// Poll notifications every 30s when logged in
+setInterval(()=>{if(USER)loadNotifications();},30000);
+</script>
+</body>
+</html>
