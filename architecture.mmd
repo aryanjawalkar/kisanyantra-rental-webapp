@@ -1,0 +1,46 @@
+graph TD
+    classDef client fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px;
+    classDef gateway fill:#fff3e0,stroke:#ff9800,stroke-width:2px;
+    classDef service fill:#e8f5e9,stroke:#4caf50,stroke-width:2px;
+    classDef data fill:#fce4ec,stroke:#e91e63,stroke-width:2px;
+    classDef external fill:#ede7f6,stroke:#9c27b0,stroke-width:2px;
+
+    subgraph CLIENT_APPLICATIONS["CLIENT APPLICATIONS"]
+        B1["Web App (Farmer/Owner)"]:::client
+        B2["Admin Dashboard"]:::client
+    end
+
+    subgraph EXPRESS_API_LAYER["API GATEWAY LAYER"]
+        G1["Routing"]:::gateway
+        G2["JWT Auth Middleware"]:::gateway
+        G3["CORS & JSON Parser"]:::gateway
+    end
+
+    subgraph APPLICATION_SERVICES["APPLICATION SERVICES LAYER"]
+        S1["User Service"]:::service
+        S2["Equipment Catalog"]:::service
+        S3["Rental & Booking Service"]:::service
+        S4["Payment Engine"]:::service
+        S5["Review & Rating Service"]:::service
+        S6["Notification Service"]:::service
+    end
+
+    subgraph DATA_LAYER["DATA LAYER"]
+        D1[("MongoDB (Primary DB)")]:::data
+        D2["Local File Storage (/uploads)"]:::data
+    end
+
+    subgraph EXTERNAL_SERVICES["EXTERNAL SERVICES"]
+        E1["Razorpay (Payments)"]:::external
+        E2["Google Search API (Images)"]:::external
+    end
+
+    B1 --> EXPRESS_API_LAYER
+    B2 --> EXPRESS_API_LAYER
+
+    EXPRESS_API_LAYER --> APPLICATION_SERVICES
+
+    APPLICATION_SERVICES --> DATA_LAYER
+
+    S4 --> E1
+    S2 --> E2

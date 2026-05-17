@@ -3,6 +3,40 @@ const express  = require('express');
 const mongoose = require('mongoose');
 const cors     = require('cors');
 const path     = require('path');
+const Equipment = require('./models/Equipment');
+const Rental    = require('./models/Rental');
+
+// ── Auto-expire rentals whose end date has passed ─────────────────────────────
+async function autoExpireRentals() {
+  try {
+    const now = new Date();
+    // Find all equipment that is marked unavailable but rented_till is in the past
+    const overdueEquipment = await Equipment.find({
+      is_available: false,
+      rented_till:  { $lte: now }
+    });
+    if (overdueEquipment.length === 0) return;
+
+    const ids = overdueEquipment.map(e => e._id);
+
+    // Reset equipment to available
+    await Equipment.updateMany(
+      { _id: { $in: ids } },
+      { $set: { is_available: true, rented_till: null } }
+    );
+
+    // Mark associated active/pending/confirmed rentals as completed
+    await Rental.updateMany(
+      { equipment: { $in: ids }, status: { $in: ['pending', 'confirmed', 'active'] } },
+      { $set: { status: 'completed' } }
+    );
+
+    console.log(`✅  Auto-expired ${overdueEquipment.length} rental(s) — equipment set to active`);
+  } catch (err) {
+    console.error('⚠️  Auto-expire job error:', err.message);
+  }
+}
+// ─────────────────────────────────────────────────────────────────────────────
 
 const app = express();
 app.use(cors({ origin: '*' }));
@@ -24,6 +58,10 @@ mongoose.connect(process.env.MONGODB_URI)
       try { await mongoose.connection.createCollection(m.toLowerCase() + 's'); } catch(e) {}
     }
     console.log('📦  All 7 collections ensured');
+
+    // Run auto-expiry once immediately on startup, then every hour
+    await autoExpireRentals();
+    setInterval(autoExpireRentals, 60 * 60 * 1000); // every 1 hour
   })
   .catch(err => { console.error('❌  MongoDB:', err.message); process.exit(1); });
 

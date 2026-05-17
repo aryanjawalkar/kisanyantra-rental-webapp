@@ -1,10 +1,26 @@
 const router       = require('express').Router();
 const Equipment    = require('../models/Equipment');
+const Rental       = require('../models/Rental');
 const Notification = require('../models/Notification');
 const auth         = require('../middleware/auth');
 const multer       = require('multer');
 const path         = require('path');
 const fs           = require('fs');
+
+// Helper: release equipment whose rental period has ended
+async function releaseExpiredRentals() {
+  try {
+    const now = new Date();
+    const overdue = await Equipment.find({ is_available: false, rented_till: { $lte: now } });
+    if (!overdue.length) return;
+    const ids = overdue.map(e => e._id);
+    await Equipment.updateMany({ _id: { $in: ids } }, { $set: { is_available: true, rented_till: null } });
+    await Rental.updateMany(
+      { equipment: { $in: ids }, status: { $in: ['pending', 'confirmed', 'active'] } },
+      { $set: { status: 'completed' } }
+    );
+  } catch (_) {}
+}
 
 // ── Multer storage — saves to frontend/uploads/
 const storage = multer.diskStorage({
@@ -32,6 +48,7 @@ const upload = multer({
 // GET all equipment
 router.get('/', async (req, res) => {
   try {
+    await releaseExpiredRentals(); // auto-expire overdue rentals before listing
     const { category, district, search, available, sort, page = 1, limit = 12 } = req.query;
     const q = {};
     if (category)  q.category = category;
@@ -60,6 +77,7 @@ router.get('/my', auth, async (req, res) => {
 // GET single equipment
 router.get('/:id', async (req, res) => {
   try {
+    await releaseExpiredRentals(); // auto-expire before showing single item
     const eq = await Equipment.findById(req.params.id)
       .populate('owner', 'name phone address rating')
       .populate('category', 'name icon description');
